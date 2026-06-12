@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnjoyTrip 고도화 제안서 - 지자체 지원 정책 기반 스마트 여행 플래너</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-color: #37b24d; /* 상생/혜택 느낌의 Green 톤 어센트 */
+            --border-color: #333333;
+            --table-hdr: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.1rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.45rem;
+            margin-top: 40px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        h3 {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin-top: 25px;
+        }
+
+        p, li {
+            color: var(--text-color);
+            font-size: 0.98rem;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .meta-info {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        blockquote {
+            background-color: rgba(55, 178, 77, 0.1);
+            border-left: 4px solid var(--accent-color);
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        blockquote p {
+            margin: 0;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        code {
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            background-color: #2d2d2d;
+            border-radius: 4px;
+            padding: 2px 6px;
+            color: #ff8787;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--table-hdr);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>정부·지자체 여행 지원 정책 연계 플래너</h1>
+    <div class="meta-info">
+        <strong>기간:</strong> 2026. 06. 01 ~ 2026. 06. 25 (약 3.5주)
+    </div>
+
+    <blockquote>
+        <p>대한민국 구석구석의 여행 지원 정책 데이터를 주기적으로 수집·정형화하고, 일정 수립과 혜택 반영을 제공하는 스마트 여행 플래너 서비스</p>
+    </blockquote>
+
+    <h2>1. 제안 배경 및 목적</h2>
+    <p>최근 국내 물가의 지속적인 상승으로 인해 <span class="highlight">"국내 여행을 갈 바에는 돈을 조금 더 보태어 해외여행을 가는 것이 이득이다"</span>라는 인식이 소비자들 사이에서 지배적인 트렌드로 자리 잡았습니다. 이로 인해 국내 지역 관광 생태계의 위기감이 고조되자, 문화체육관광부, 한국관광공사(대한민국 구석구석)를 비롯한 각 지자체에서는 지역 경제 활성화를 위해 '디지털 관광주민증', '지자체 투어패스', '지역 화폐 인센티브' 등 수많은 예산 지원 사업을 적극적으로 쏟아내기 시작했습니다.</p>
+    <p>하지만 대다수의 국민은 이러한 정부 지원 정책의 존재 자체를 인지하지 못하고 있으며, 정책 정보가 기관 및 지자체별로 <span class="highlight">극심하게 파편화(Fragmentation)</span>되어 있어 일반 사용자가 본인의 일정에 맞는 혜택을 한눈에 모아보고 적용하기란 사실상 어렵습니다.</p>
+    <p>본 프로젝트는 이 문제를 해결하기 위해 산재한 국내 여행 지원 정책 데이터를 Spring Batch로 수동 실행 및 일 1회 자동 실행 방식으로 수집하고, Spring AI의 LLM API 연동을 통해 비정형 혜택 텍스트를 서비스에서 활용 가능한 정형 데이터로 변환한 뒤 단일 전산 플랫폼에 통합합니다. 사용자는 정제된 혜택 데이터를 지도와 플래너에서 조회하고, 자동 계산 가능 혜택과 외부 신청 필요 혜택을 구분해 안정적으로 여행 일정을 설계할 수 있습니다.</p>
+
+    <h2>2. 핵심 기능 요구사항 (Functional Requirements)</h2>
+    <ul>
+        <li><strong>[수집 및 지도 매핑]</strong> 공공데이터포털, "대한민국 구석구석", "여행가는 달/여행가는 날", 지자체 문화관광 사이트에서 Spring Batch 기반 크롤링/API로 확보한 지자체 지원 장소/상품 정보를 통합 DB화하고, 카카오맵 API 상에 핀포인트(Pinpoint) 마커로 시각화합니다.</li>
+        <li><strong>[드래그 앤 드롭 인터랙티브 빌더]</strong> 사용자가 마커 클릭 후 '담기'를 선택하면, 프론트엔드 일정 캔버스에 순차적으로 적재됩니다. 사용자는 드래그 앤 드롭(Drag & Drop)을 통해 직관적으로 방문 순서를 재조정할 수 있습니다.</li>
+        <li><strong>[디테일 스케줄링]</strong> 계획란에 포함된 장소를 확장하여 <span class="highlight">방문 예정 시간(Time), 예정 인원(Pax)</span> 등을 커스텀하게 입력할 수 있는 입력 폼을 제공합니다.</li>
+        <li><strong>[AI 기반 혜택 데이터 정형화]</strong> 크롤링한 지역 여행 혜택 사이트의 제목, 본문, 기간, 지역, 조건, 금액, 공식 링크 등 비정형 텍스트를 Spring AI의 LLM API로 분석하여 <span class="highlight">혜택명, 지역, 기간, 할인 방식, 적용 조건, 계산 반영 유형</span> 등 정형 필드로 변환합니다.</li>
+    </ul>
+
+    <h2>3. 25일간의 핵심 마일스톤 (6.1 ~ 6.25)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>기간</th>
+                <th>단계</th>
+                <th>백엔드(Spring Boot 4 / MyBatis) 및 시스템 구현 내용</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>6.01 ~ 6.07</strong></td>
+                <td>정책 데이터 수집 및<br>스키마 설계</td>
+                <td>
+                    • 지원 정책 데이터를 적재할 신규 테이블 설계 (<code class="highlight">subsidy_attractions</code>)<br>
+                    • 위경도 좌표 인덱싱 처리를 통해 지도 API 연동 효율화<br>
+                    • 데이터 소스 수집용 Spring Batch Job, 수동 실행, 일 1회 자동 실행 구조 설계
+                </td>
+            </tr>
+            <tr>
+                <td><strong>6.08 ~ 6.14</strong></td>
+                <td>스케줄러 API 엔드포인트<br>및 동적 드롭 비즈니스 구현</td>
+                <td>
+                    • 사용자가 설정한 방문 시간, 인원 데이터를 처리할 상세 계획 DTO 파이프라인 개발<br>
+                    • 방문 순서 정렬 상태를 보존할 수 있는 정형 데이터 배치 알고리즘 설계 및 기존 <code class="highlight">trip_plans</code> 테이블과의 논리 구조 매핑
+                </td>
+            </tr>
+            <tr>
+                <td><strong>6.15 ~ 6.21</strong></td>
+                <td>AI 혜택 데이터 정형화 및<br>Spring AI 연동</td>
+                <td>
+                    • 크롤링 원문 텍스트를 LLM Prompt Context로 변환하는 프롬프트 엔진 개발<br>
+                    • <span class="highlight">혜택명, 지역, 기간, 할인 방식, 조건, 공식 URL</span>을 안정적으로 파싱하기 위한 Structured Output API 설계
+                </td>
+            </tr>
+            <tr>
+                <td><strong>6.22 ~ 6.25</strong></td>
+                <td>E2E 시나리오 검증 및<br>안정화</td>
+                <td>
+                    • 외부 LLM 타임아웃 및 정형화 실패 데이터의 로그/DB 상태값 관리 추가<br>
+                    • <span class="highlight">Playwright MCP</span> 환경을 활용해 DB 저장 혜택 데이터가 지도 마커와 플래너에 표시되는 흐름 통합 테스트 수행
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. 차별성 및 핵심 가치 (Core Value)</h2>
+    <ol>
+        <li><strong>명확한 목적성 중심의 플랫폼 차별화:</strong> 
+            기존의 대다수 여행 서비스가 사용자의 선호도나 빅데이터 분석을 통해 단순히 '갈 만한 여행지'를 제안하는 일차원적 방식에 그쳤다면, 본 프로젝트는 <span class="highlight">"비용 절감 및 정부/지자체 지원 정책 활용을 통한 국내 여행 활성화"</span>라는 뚜렷한 목적성을 가집니다.
+        </li>
+        <li><strong>효율적인 AI 아키텍처를 통한 데이터 품질 개선:</strong> 
+            AI를 <span class="highlight">"크롤링 혜택 원문의 정형 데이터 변환"</span>이라는 백엔드 데이터 파이프라인에 한정하여 적용함으로써, 사용자 요청 시점의 LLM 의존도를 낮추고 서비스 화면에서는 검증된 DB 저장 데이터를 안정적으로 제공합니다.
+        </li>
+    </ol>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,617 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: #dfe3e8;
+  --text: #1f2933;
+  --muted: #687385;
+  --primary: #167a6b;
+  --primary-strong: #0f5f54;
+  --accent: #c45a2b;
+  --focus: #2f80ed;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.auth-page,
+.setup-page,
+.planner-page,
+.saved-page {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 420px;
+  gap: 32px;
+  align-items: center;
+}
+
+.auth-intro,
+.page-heading {
+  max-width: 720px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.auth-intro p:not(.eyebrow),
+.muted,
+.status,
+.empty-list p,
+.empty-state {
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.auth-form,
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid {
+  max-width: 860px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: var(--text);
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 4px;
+  background: #edf0f3;
+  border-radius: 8px;
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.primary-button,
+.secondary-button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: var(--primary-strong);
+}
+
+.secondary-button {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.receipt-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.planner-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.section-title,
+.detail-header,
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.day-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.day-tabs button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.day-tabs button.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #eef7f5;
+}
+
+.day-section {
+  display: grid;
+  gap: 10px;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fbfcfd;
+}
+
+.plan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px auto auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.plan-row-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.plan-row-main span,
+.plan-row-costs span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.compact-field {
+  gap: 4px;
+}
+
+.compact-field input {
+  padding: 8px;
+}
+
+.plan-row-costs {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.icon-button {
+  min-width: 52px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  background: #fff;
+}
+
+.manual-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.receipt-line strong {
+  white-space: nowrap;
+}
+
+.receipt-line.discount strong {
+  color: var(--accent);
+}
+
+.receipt-line.total {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.over {
+  color: var(--accent);
+}
+
+.map-column {
+  display: grid;
+  gap: 16px;
+}
+
+.map-shell {
+  min-height: 560px;
+}
+
+.pin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pin-card {
+  display: grid;
+  gap: 8px;
+  min-height: 132px;
+  text-align: left;
+  padding: 16px;
+  background: #eef7f5;
+  border: 1px solid #b7dad4;
+  border-radius: 8px;
+}
+
+.pin-card span {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pin-card small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid #cfd8df;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(31, 41, 51, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(31, 41, 51, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #eaf5f1, #f5f1e8);
+  background-size: 58px 58px, 58px 58px, auto;
+}
+
+.kakao-map {
+  width: 100%;
+  min-height: 380px;
+  border: 1px solid #cfd8df;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eef3f5;
+}
+
+.kakao-map.loading {
+  display: grid;
+  place-items: center;
+}
+
+.kakao-map.loading::before {
+  content: "지도를 불러오는 중입니다.";
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.kakao-place-label {
+  border: 1px solid rgba(15, 95, 84, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #fff;
+  color: var(--primary-strong);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(31, 41, 51, 0.22);
+  white-space: nowrap;
+}
+
+.map-canvas::before {
+  content: "강릉 지도";
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(31, 41, 51, 0.22);
+  white-space: nowrap;
+}
+
+.map-pin.festival {
+  background: var(--accent);
+}
+
+.map-pin.accommodation {
+  background: #4b6584;
+}
+
+.detail-card {
+  background: #fffaf7;
+}
+
+.detail-card p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.detail-card dl {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.detail-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detail-card dt {
+  color: var(--muted);
+}
+
+.detail-card dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.detail-card h4 {
+  margin-top: 14px;
+  color: var(--accent);
+}
+
+.benefit-groups,
+.benefit-summary {
+  display: grid;
+  gap: 14px;
+}
+
+.benefit-groups {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.benefit-groups > div,
+.benefit-summary > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.benefit-groups h3,
+.benefit-summary h3 {
+  font-size: 15px;
+}
+
+.benefit-groups p,
+.benefit-summary p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.empty-list {
+  max-width: 720px;
+}
+
+.saved-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.saved-sidebar,
+.saved-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.saved-trip-button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+}
+
+.saved-trip-button.active {
+  border-color: var(--primary);
+  background: #eef7f5;
+}
+
+.saved-trip-button span,
+.saved-trip-button small {
+  color: var(--muted);
+}
+
+.saved-receipt {
+  margin-top: 0;
+}
+
+.saved-days {
+  display: grid;
+  gap: 14px;
+}
+
+.saved-day {
+  display: grid;
+  gap: 8px;
+}
+
+.saved-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.saved-benefits {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .auth-page,
+  .planner-layout,
+  .form-grid,
+  .saved-layout,
+  .benefit-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-row,
+  .manual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

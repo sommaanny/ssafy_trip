@@ -1,0 +1,5859 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>혜택루트 화면정의서</title>
+  <style>
+    :root {
+      --bg: oklch(98% 0.006 215);
+      --paper: oklch(100% 0 0);
+      --paper-soft: oklch(97% 0.008 215);
+      --fg: oklch(20% 0.024 235);
+      --muted: oklch(49% 0.02 235);
+      --border: oklch(89% 0.012 220);
+      --line: oklch(80% 0.016 220);
+      --accent: oklch(57% 0.14 162);
+      --accent-strong: oklch(42% 0.13 162);
+      --blue: oklch(57% 0.15 235);
+      --warn: oklch(64% 0.16 70);
+      --danger: oklch(58% 0.18 25);
+      --ink: oklch(15% 0.02 235);
+      --font-display: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-body: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, oklch(96% 0.014 210), var(--bg) 360px),
+        var(--bg);
+      color: var(--fg);
+      font: 16px/1.65 var(--font-body);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: min(1720px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+    .cover {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+    .hero,
+    .meta-card,
+    .section,
+    .screen-section {
+      background: color-mix(in oklch, var(--paper) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px oklch(23% 0.05 235 / 0.08);
+    }
+    .hero {
+      padding: 44px;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -160px;
+      width: 520px;
+      height: 360px;
+      border: 1px solid color-mix(in oklch, var(--accent) 40%, transparent);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .doc-label {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--accent-strong);
+      font: 700 12px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 {
+      margin-top: 28px;
+      font: 800 clamp(42px, 6vw, 76px)/1.06 var(--font-display);
+      letter-spacing: 0;
+      color: var(--ink);
+      max-width: 820px;
+      text-wrap: pretty;
+    }
+    .subtitle {
+      margin-top: 22px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.7;
+    }
+    .meta-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .meta-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .meta-row {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .meta-row strong { font-size: 16px; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--fg);
+      font-weight: 700;
+    }
+    .toc span {
+      color: var(--muted);
+      font: 700 12px/1 var(--font-mono);
+    }
+    .section,
+    .screen-section {
+      padding: 30px;
+      margin-top: 22px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .kicker {
+      color: var(--accent-strong);
+      font: 800 12px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      color: var(--ink);
+      font: 800 28px/1.25 var(--font-display);
+      letter-spacing: 0;
+      text-wrap: pretty;
+    }
+    h3 {
+      color: var(--ink);
+      font: 800 21px/1.35 var(--font-display);
+      margin-bottom: 10px;
+    }
+    h4 {
+      color: var(--ink);
+      font: 800 16px/1.4 var(--font-display);
+      margin-bottom: 8px;
+    }
+    .note {
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper-soft);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pill.auto { color: var(--accent-strong); background: oklch(95% 0.035 162); border-color: oklch(84% 0.05 162); }
+    .pill.external { color: oklch(42% 0.13 70); background: oklch(96% 0.04 80); border-color: oklch(86% 0.07 80); }
+    .pill.reference { color: var(--blue); background: oklch(95% 0.03 235); border-color: oklch(84% 0.045 235); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      counter-reset: flow;
+    }
+    .flow-card {
+      min-height: 126px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper-soft);
+      position: relative;
+    }
+    .flow-card::before {
+      counter-increment: flow;
+      content: counter(flow, decimal-leading-zero);
+      display: block;
+      color: var(--accent-strong);
+      font: 800 12px/1 var(--font-mono);
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .definition-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper-soft);
+    }
+    .definition-card p,
+    li { color: var(--muted); }
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .screen-title {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+    .screen-id {
+      font: 900 13px/1 var(--font-mono);
+      color: var(--accent-strong);
+      background: oklch(95% 0.035 162);
+      border: 1px solid oklch(84% 0.05 162);
+      border-radius: 999px;
+      padding: 8px 11px;
+      white-space: nowrap;
+    }
+    .screen-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(960px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .preview {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--paper-soft);
+    }
+    .preview iframe {
+      display: block;
+      width: 100%;
+      height: 720px;
+      border: 0;
+      background: white;
+    }
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .preview-caption a {
+      color: var(--accent-strong);
+      font-weight: 800;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--ink);
+      background: var(--paper-soft);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    code {
+      font-family: var(--font-mono);
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 5px;
+      color: var(--fg);
+      font-size: 0.92em;
+    }
+    .stack { display: grid; gap: 14px; }
+    .subsection {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .callout {
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid oklch(84% 0.05 162);
+      background: oklch(96% 0.026 162);
+      color: var(--accent-strong);
+      font-weight: 800;
+    }
+    .warning {
+      border-color: oklch(86% 0.07 80);
+      background: oklch(96% 0.04 80);
+      color: oklch(40% 0.12 70);
+    }
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .trace-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--paper-soft);
+    }
+    .trace-card strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1320px) {
+      .screen-layout {
+        grid-template-columns: 1fr;
+      }
+      .preview iframe { height: 680px; }
+    }
+    @media (max-width: 980px) {
+      .cover,
+      .grid-2,
+      .grid-3,
+      .flow,
+      .trace-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc { grid-template-columns: repeat(2, 1fr); }
+      .preview iframe { height: 640px; }
+    }
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1720px);
+        padding-top: 24px;
+      }
+      .hero,
+      .meta-card,
+      .section,
+      .screen-section {
+        padding: 20px;
+        border-radius: 8px;
+      }
+      h1 { font-size: 38px; }
+      .subtitle { font-size: 17px; }
+      .toc { grid-template-columns: 1fr; }
+      .section-head,
+      .screen-title {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .preview iframe { height: 420px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .hero,
+      .meta-card,
+      .section,
+      .screen-section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .toc,
+      .preview {
+        display: none;
+      }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover" id="top">
+      <article class="hero">
+        <div>
+          <span class="doc-label">Screen Definition</span>
+          <h1>혜택루트 화면정의서</h1>
+          <p class="subtitle">
+            20대 친구 여행자가 지도에서 혜택 있는 관광지, 축제, 숙박지를 탐색하고 Day별 일정과 예상 비용을 한 번에 정리하는 지도 기반 국내 여행 플래너의 화면 정의 문서입니다.
+          </p>
+        </div>
+        <div class="pill-row">
+          <span class="pill auto">지역사랑 휴가지원 사업(반값 여행)</span>
+          <span class="pill external">인구감소지역 특별 할인 및 숙박 세일</span>
+          <span class="pill reference">자동 차감 / 참고 / 외부 신청 분리</span>
+        </div>
+      </article>
+
+      <aside class="meta-card" aria-label="문서 메타 정보">
+        <div>
+          <div class="kicker">Document Info</div>
+          <h2>보고서 기준</h2>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-row">
+            <span>서비스명</span>
+            <strong>혜택루트</strong>
+          </div>
+          <div class="meta-row">
+            <span>참고 문서</span>
+            <strong>요구사항정의서</strong>
+          </div>
+          <div class="meta-row">
+            <span>대상 사용자</span>
+            <strong>국내 여행을 저렴하게 가고 싶은 20대 친구 여행자</strong>
+          </div>
+          <div class="meta-row">
+            <span>문서 작성일</span>
+            <strong>2026.06.01</strong>
+          </div>
+          <div class="meta-row">
+            <span>작성 범위</span>
+            <strong>로그인, 여행 조건 입력, 지도 플래너, 저장된 여행 조회</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="toc" aria-label="문서 목차">
+      <a href="#overview">개요 <span>01</span></a>
+      <a href="#screens">화면 목록 <span>02</span></a>
+      <a href="#rules">공통 규칙 <span>03</span></a>
+      <a href="#screen-s01">화면 정의 <span>04</span></a>
+      <a href="#traceability">요건 추적 <span>05</span></a>
+    </nav>
+
+    <section class="section" id="overview">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 Overview</div>
+          <h2>문서 목적과 서비스 범위</h2>
+        </div>
+        <p class="note">
+          본 화면정의서는 요구사항정의서의 기능 범위를 화면 단위로 재구성해 기획, 디자인, 프론트엔드, 백엔드 구현 기준으로 사용한다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="definition-card">
+          <h3>서비스 한 줄 정의</h3>
+          <p>국내 여행지를 정하지 못한 사용자가 지도에서 혜택 있는 장소를 탐색하고 Day별 일정, 비용, 혜택을 한 화면에서 정리하는 여행 플래너.</p>
+        </article>
+        <article class="definition-card">
+          <h3>핵심 메시지</h3>
+          <p>여행지를 고르고, 일정을 짜고, 혜택을 찾아 예산에 맞추는 과정을 한 화면에서 해결한다.</p>
+        </article>
+        <article class="definition-card">
+          <h3>핵심 UX</h3>
+          <p>지도에서 고른다 → 왼쪽 플래너에 담긴다 → 비용과 혜택이 바로 갱신된다.</p>
+        </article>
+      </div>
+
+      <div class="subsection">
+        <div class="flow" aria-label="사용자 흐름">
+          <article class="flow-card">
+            <h4>로그인</h4>
+            <p>회원 인증 후 저장한 여행 계획을 조회할 수 있는 상태로 진입한다.</p>
+          </article>
+          <article class="flow-card">
+            <h4>여행 조건 입력</h4>
+            <p>지역, 기간, 혜택 종류, 관심 테마, 인원수, 1인당 예산을 입력한다.</p>
+          </article>
+          <article class="flow-card">
+            <h4>지도 기반 플래너</h4>
+            <p>관광지, 축제, 혜택 숙박업소 핀을 선택하고 Day별 일정과 영수증을 갱신한다.</p>
+          </article>
+          <article class="flow-card">
+            <h4>저장 및 조회</h4>
+            <p>완성된 여행 계획의 비용, 할인, 참고 혜택, 외부 신청 혜택을 저장하고 다시 확인한다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 Screen Inventory</div>
+          <h2>화면 목록</h2>
+        </div>
+        <p class="note">각 화면은 보고서 안에 내장된 Live Preview로 제공되며, 사용자 흐름의 순서에 따라 S01부터 S04까지 정의한다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>화면 ID</th>
+              <th>화면명</th>
+              <th>파일</th>
+              <th>주요 목적</th>
+              <th>주요 액션</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">S01</td>
+              <td>로그인 및 서비스 진입</td>
+              <td><code>screens/01-login.html</code></td>
+              <td>사용자 인증과 서비스 가치 제안 전달</td>
+              <td>로그인, 예시 플랜 둘러보기</td>
+            </tr>
+            <tr>
+              <td class="mono">S02</td>
+              <td>여행 조건 입력</td>
+              <td><code>screens/02-trip-setup.html</code></td>
+              <td>지도 검색 조건과 예산 조건 설정</td>
+              <td>지역/혜택/테마 선택, 인원/예산 입력</td>
+            </tr>
+            <tr>
+              <td class="mono">S03</td>
+              <td>지도 기반 플래너</td>
+              <td><code>screens/03-map-planner.html</code></td>
+              <td>지도 핀 선택, Day별 플래너, 영수증 즉시 갱신</td>
+              <td>핀 선택, 플래너 추가, 직접 비용 입력, 저장</td>
+            </tr>
+            <tr>
+              <td class="mono">S04</td>
+              <td>저장된 여행 영수증</td>
+              <td><code>screens/04-saved-plan.html</code></td>
+              <td>저장한 여행 계획의 비용과 혜택 내역 조회</td>
+              <td>내 여행 선택, 공유 링크 복사, 플래너 복귀</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 Common Rules</div>
+          <h2>공통 화면 규칙</h2>
+        </div>
+        <p class="note">요구사항정의서의 MVP 정책을 UI 규칙으로 변환한 항목이다. 모든 화면은 아래 규칙을 공유한다.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="definition-card">
+          <h3>혜택 반영 원칙</h3>
+          <ul>
+            <li><strong>자동 계산 혜택</strong>: 영수증에서 즉시 차감한다.</li>
+            <li><strong>참고 혜택</strong>: 금액 계산에서 제외하고 참고 영역에 표시한다.</li>
+            <li><strong>외부 신청 필요 혜택</strong>: 공식 링크를 제공하고 신청 전에는 차감하지 않는다.</li>
+          </ul>
+        </article>
+        <article class="definition-card">
+          <h3>주요 할인 정보</h3>
+          <ul>
+            <li>지역사랑 휴가지원 사업(반값 여행): 관광지/축제/체험 비용의 자동 차감 혜택으로 표시한다.</li>
+            <li>인구감소지역 특별 할인 및 숙박 세일: 숙박·대상 지역 조건 확인 또는 외부 신청 필요 혜택으로 표시한다.</li>
+          </ul>
+        </article>
+        <article class="definition-card">
+          <h3>직접 입력 정책</h3>
+          <ul>
+            <li>숙박, 교통, 식비, 기타 비용은 사용자가 직접 입력한다.</li>
+            <li>교통비는 지도 핀으로 다루지 않으며 자동 요금 계산을 제공하지 않는다.</li>
+            <li>서울 ↔ 강릉 KTX 220,000원은 4인 왕복 기준의 사용자 입력 예시이며 공식 운임으로 표현하지 않는다.</li>
+          </ul>
+        </article>
+        <article class="definition-card">
+          <h3>숙박 범위 제한</h3>
+          <ul>
+            <li>예약 서비스처럼 보이지 않도록 "예약하기", "결제하기" 표현을 사용하지 않는다.</li>
+            <li>혜택 숙박업소는 "숙박 항목으로 추가", "공식 혜택 확인" 중심으로 표현한다.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen-section" id="screen-s01">
+      <div class="screen-title">
+        <div>
+          <div class="kicker">04 Screen Definition</div>
+          <h2>S01. 로그인 및 서비스 진입</h2>
+          <p class="note">서비스의 가치 제안을 전달하고, 로그인 또는 예시 플랜 둘러보기로 여행 조건 입력 화면에 진입하게 한다.</p>
+        </div>
+        <span class="screen-id">S01</span>
+      </div>
+
+      <div class="screen-layout">
+        <div class="stack">
+          <article class="definition-card">
+            <h3>화면 목적</h3>
+            <p>사용자가 혜택 기반 여행 플래너의 핵심 가치를 이해하고 인증 상태로 진입하도록 유도한다.</p>
+          </article>
+          <article class="definition-card">
+            <h3>진입 / 이탈</h3>
+            <ul>
+              <li>진입: 서비스 첫 방문, 로그아웃 상태, 공유 링크 접근 전 인증 필요 상태</li>
+              <li>이탈: 로그인 성공 또는 예시 플랜 둘러보기 선택 시 S02로 이동</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>주요 구성</h3>
+            <ul>
+              <li>브랜드 영역: 혜택루트 로고, 핵심 카피</li>
+              <li>혜택 설명: 반값 여행 자동 차감, 숙박 세일 신청 필요 구분</li>
+              <li>로그인 폼: 이메일, 비밀번호, 로그인 버튼</li>
+              <li>보조 CTA: 예시 플랜으로 둘러보기</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="preview">
+          <iframe data-preview-template="preview-s01" title="S01 로그인 화면 미리보기"></iframe>
+          <figcaption class="preview-caption">
+            <span>Desktop live preview</span>
+            <span class="embedded-label">보고서 내장</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>정의</th>
+              <th>연결 요구사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>이메일 입력</td>
+              <td>이메일 형식 검증. 잘못된 형식이면 상태 메시지로 안내한다.</td>
+              <td>FR-AUTH-002</td>
+            </tr>
+            <tr>
+              <td>비밀번호 입력</td>
+              <td>로그인 인증에 사용한다. 화면에서는 마스킹 처리한다.</td>
+              <td>FR-AUTH-002</td>
+            </tr>
+            <tr>
+              <td>예시 플랜 둘러보기</td>
+              <td>데모 플로우를 위해 인증 절차를 생략하고 여행 조건 화면으로 이동한다.</td>
+              <td>DEMO-001</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="screen-section" id="screen-s02">
+      <div class="screen-title">
+        <div>
+          <h2>S02. 여행 조건 입력</h2>
+          <p class="note">사용자가 지도 탐색 전에 지역, 기간, 혜택 종류, 관심 테마, 인원수, 1인당 예산을 설정하는 화면이다.</p>
+        </div>
+        <span class="screen-id">S02</span>
+      </div>
+
+      <div class="screen-layout">
+        <div class="stack">
+          <article class="definition-card">
+            <h3>화면 목적</h3>
+            <p>지도 핀과 플래너 계산에 필요한 검색 조건을 수집하고, 입력 조건이 지도에 어떤 항목으로 반영되는지 미리 보여준다.</p>
+          </article>
+          <article class="definition-card">
+            <h3>필수 입력값</h3>
+            <ul>
+              <li>지역: 강원, 부산, 전남, 제주 중 선택</li>
+              <li>기간: 출발일, 도착일</li>
+              <li>혜택 종류: 반값 여행, 인구감소지역 특별 할인, 숙박 세일 등</li>
+              <li>관심 테마: 축제, 체험, 카페, 바다</li>
+              <li>인원수, 1인당 예산</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>계산/표시 규칙</h3>
+            <ul>
+              <li>지역은 단일 선택으로 처리한다.</li>
+              <li>혜택 종류와 관심 테마는 복수 선택 가능하다.</li>
+              <li>요약 패널은 인원수와 예산 입력값 변경 시 즉시 갱신한다.</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="preview">
+          <iframe data-preview-template="preview-s02" title="S02 여행 조건 입력 화면 미리보기"></iframe>
+          <figcaption class="preview-caption">
+            <span>Desktop live preview</span>
+            <span class="embedded-label">보고서 내장</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>UI 영역</th>
+              <th>데이터</th>
+              <th>동작</th>
+              <th>연결 API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>지역 선택</td>
+              <td><code>region</code></td>
+              <td>선택 지역으로 지도 핀 필터링 조건 생성</td>
+              <td><code>GET /api/places?region=...</code></td>
+            </tr>
+            <tr>
+              <td>혜택 종류</td>
+              <td><code>benefitType</code></td>
+              <td>반값 여행/숙박 세일 등 연결 혜택 필터링</td>
+              <td><code>GET /api/benefits</code></td>
+            </tr>
+            <tr>
+              <td>인원수/예산</td>
+              <td><code>headcount</code>, <code>budget_per_person</code></td>
+              <td>영수증의 1인당 비용 및 예산 대비 상태 계산 기준</td>
+              <td><code>POST /api/trip-plans</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="screen-section" id="screen-s03">
+      <div class="screen-title">
+        <div>
+          <h2>S03. 지도 기반 플래너</h2>
+          <p class="note">MVP의 핵심 화면이다. 오른쪽 지도에서 장소를 고르면 왼쪽 Day 플래너와 하단 영수증이 즉시 갱신된다.</p>
+        </div>
+        <span class="screen-id">S03</span>
+      </div>
+
+      <div class="callout">
+        핵심 UX: 지도에서 고른다 → 왼쪽 플래너에 담긴다 → 비용과 혜택이 바로 갱신된다.
+      </div>
+
+      <div class="screen-layout subsection">
+        <div class="stack">
+          <article class="definition-card">
+            <h3>화면 목적</h3>
+            <p>지도 탐색, 핀 상세 확인, 플래너 추가, 직접 비용 입력, 비용/혜택 계산을 한 화면에서 처리한다.</p>
+          </article>
+          <article class="definition-card">
+            <h3>주요 레이아웃</h3>
+            <ul>
+              <li>상단: 로고, 현재 필터, 조건 수정, 여행 저장</li>
+              <li>왼쪽: Day 1/Day 2 플래너, 숙박/교통 직접 추가, 영수증 요약</li>
+              <li>오른쪽: 지도 핀, 선택 장소 간 직선 연결, 핀 상세 카드</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>할인 정보 정책</h3>
+            <ul>
+              <li>지역사랑 휴가지원 사업(반값 여행): 오죽헌, 강릉 커피축제 체험에 자동 차감으로 반영한다.</li>
+              <li>인구감소지역 특별 할인 및 숙박 세일: 강릉 게스트하우스에 표시하되 공식 신청 전까지 영수증 차감에서 제외한다.</li>
+              <li>인구감소지역 특별 할인 조건 확인: 로컬 체험 등 금액 확정이 어려운 혜택은 참고 혜택으로 분리한다.</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="preview">
+          <iframe data-preview-template="preview-s03" title="S03 지도 기반 플래너 화면 미리보기"></iframe>
+          <figcaption class="preview-caption">
+            <span>Desktop live preview</span>
+            <span class="embedded-label">보고서 내장</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="subsection grid-2">
+        <article class="definition-card">
+          <h3>핀 상세 카드 표시 정보</h3>
+          <ul>
+            <li>장소명, 카테고리, 주소, 간단 설명</li>
+            <li>기본 비용</li>
+            <li>사업명, 적용 기준, 반영 방식</li>
+            <li>자동 차감 여부 및 공식 혜택 확인 링크</li>
+            <li>플래너에 추가 버튼</li>
+          </ul>
+        </article>
+        <article class="definition-card">
+          <h3>직접 추가 항목</h3>
+          <ul>
+            <li>숙박 추가: 숙소명, 비용, 메모, 숙박 세일 신청 필요 여부</li>
+            <li>교통 추가: 항목명, 비용, 메모</li>
+            <li>KTX 예시: 220,000원은 4인 왕복 기준 직접 입력값으로 표시한다.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>시나리오 항목</th>
+              <th>기본 비용</th>
+              <th>혜택</th>
+              <th>차감 여부</th>
+              <th>최종 반영</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>오죽헌 입장료</td>
+              <td>12,000원</td>
+              <td>지역사랑 휴가지원 사업(반값 여행) 50%</td>
+              <td>자동 차감</td>
+              <td>6,000원</td>
+            </tr>
+            <tr>
+              <td>강릉 커피축제 체험</td>
+              <td>40,000원</td>
+              <td>지역사랑 휴가지원 사업(반값 여행) 50%</td>
+              <td>자동 차감</td>
+              <td>20,000원</td>
+            </tr>
+            <tr>
+              <td>강릉 게스트하우스</td>
+              <td>120,000원</td>
+              <td>인구감소지역 특별 할인 및 숙박 세일</td>
+              <td>공식 신청 전 미차감</td>
+              <td>120,000원</td>
+            </tr>
+            <tr>
+              <td>서울 ↔ 강릉 KTX</td>
+              <td>220,000원</td>
+              <td>직접 입력 비용</td>
+              <td>미차감</td>
+              <td>220,000원</td>
+            </tr>
+            <tr>
+              <td><strong>합계</strong></td>
+              <td><strong>392,000원</strong></td>
+              <td><strong>자동 적용 혜택 -26,000원</strong></td>
+              <td><strong>최종 366,000원</strong></td>
+              <td><strong>1인 91,500원</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>액션</th>
+              <th>트리거</th>
+              <th>시스템 처리</th>
+              <th>관련 요구사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>핀 선택</td>
+              <td>지도 핀 클릭</td>
+              <td>상세 카드 내용을 선택 장소 데이터로 갱신한다.</td>
+              <td>FR-MAP-004, FR-PLACE-001~008</td>
+            </tr>
+            <tr>
+              <td>플래너 추가</td>
+              <td>상세 카드의 플래너에 추가 버튼</td>
+              <td>해당 장소를 Day 1 또는 Day 2에 추가하고 영수증을 재계산한다.</td>
+              <td>FR-MAP-005, FR-PLAN-002</td>
+            </tr>
+            <tr>
+              <td>직접 비용 추가</td>
+              <td>숙박 추가 또는 교통 추가 버튼</td>
+              <td>사용자 입력 비용을 PlanItem으로 생성하고 할인 없이 총 비용에 반영한다.</td>
+              <td>FR-PLAN-003~006</td>
+            </tr>
+            <tr>
+              <td>영수증 재계산</td>
+              <td>장소 추가, 항목 삭제, 직접 비용 추가</td>
+              <td>총 비용, 자동 적용 혜택, 최종 예상 비용, 1인당 비용, 예산 대비 상태를 즉시 갱신한다.</td>
+              <td>FR-COST-001~007, FR-RECEIPT-001~008</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="screen-section" id="screen-s04">
+      <div class="screen-title">
+        <div>
+          <h2>S04. 저장된 여행 영수증</h2>
+          <p class="note">사용자가 저장한 여행 계획을 다시 조회하고, 최종 비용과 혜택 구분을 영수증 형태로 확인하는 화면이다.</p>
+        </div>
+        <span class="screen-id">S04</span>
+      </div>
+
+      <div class="screen-layout">
+        <div class="stack">
+          <article class="definition-card">
+            <h3>화면 목적</h3>
+            <p>저장된 여행 계획 목록과 상세 영수증을 제공해 사용자가 계획을 다시 확인하고 공유할 수 있게 한다.</p>
+          </article>
+          <article class="definition-card">
+            <h3>주요 구성</h3>
+            <ul>
+              <li>내 여행 목록: 저장된 계획명, 기간, 예상 1인 비용</li>
+              <li>영수증 상세: Day별 항목 비용, 총 비용, 자동 혜택, 최종 예상 비용</li>
+              <li>혜택 목록: 자동 적용 혜택, 참고 혜택, 외부 신청 필요 혜택 분리</li>
+              <li>상단 액션: 플래너 복귀, 공유 링크 복사</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>저장 데이터</h3>
+            <ul>
+              <li>TripPlan: 지역, 기간, 인원수, 1인당 예산</li>
+              <li>TripDay: Day 1, Day 2</li>
+              <li>PlanItem: 장소 기반 항목과 직접 입력 항목</li>
+              <li>Benefit: AUTO, REFERENCE, EXTERNAL_REQUIRED 구분</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="preview">
+          <iframe data-preview-template="preview-s04" title="S04 저장된 여행 화면 미리보기"></iframe>
+          <figcaption class="preview-caption">
+            <span>Desktop live preview</span>
+            <span class="embedded-label">보고서 내장</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>영역</th>
+              <th>표시 데이터</th>
+              <th>정책</th>
+              <th>연결 API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>내 여행 목록</td>
+              <td>여행명, 기간, 인원, 예상 1인 비용</td>
+              <td>로그인 사용자 기준 계획만 조회한다.</td>
+              <td><code>GET /api/trip-plans</code></td>
+            </tr>
+            <tr>
+              <td>영수증 상세</td>
+              <td>PlanItem 비용, 할인액, 최종 예상 비용</td>
+              <td>AUTO 혜택만 차감된 저장 계산값을 표시한다.</td>
+              <td><code>GET /api/trip-plans/{tripPlanId}</code></td>
+            </tr>
+            <tr>
+              <td>혜택 목록</td>
+              <td>자동 적용, 참고, 외부 신청 필요 혜택</td>
+              <td>공식 신청 필요 혜택은 비용에서 제외하고 별도 영역에 둔다.</td>
+              <td><code>GET /api/places/{placeId}/benefits</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="traceability">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 Traceability</div>
+          <h2>요구사항 추적표와 인수 기준</h2>
+        </div>
+        <p class="note">요구사항정의서의 기능 요구사항이 어느 화면에서 다뤄지는지 확인하기 위한 구현 점검표이다.</p>
+      </div>
+
+      <div class="trace-grid">
+        <article class="trace-card">
+          <strong>S01 로그인</strong>
+          <p>FR-AUTH-001~004, AC-001</p>
+        </article>
+        <article class="trace-card">
+          <strong>S02 여행 조건</strong>
+          <p>FR-FILTER-001~007, AC-002, DEMO-001</p>
+        </article>
+        <article class="trace-card">
+          <strong>S03 지도 플래너</strong>
+          <p>FR-MAP, FR-PLACE, FR-PLAN, FR-COST, FR-BENEFIT, FR-RECEIPT, AC-003~009</p>
+        </article>
+        <article class="trace-card">
+          <strong>S04 저장 조회</strong>
+          <p>FR-TRIP-001~005, AC-010, DEMO-004~005</p>
+        </article>
+      </div>
+
+      <div class="subsection table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>인수 기준</th>
+              <th>확인 화면</th>
+              <th>판정 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>지도 핀 탐색과 상세 확인</td>
+              <td>S03</td>
+              <td>관광지, 축제, 혜택 숙박업소, 체험 핀을 선택하면 상세 카드가 갱신된다.</td>
+            </tr>
+            <tr>
+              <td>플래너 추가와 비용 갱신</td>
+              <td>S03</td>
+              <td>장소 또는 직접 입력 항목 추가 시 Day별 일정과 영수증이 즉시 갱신된다.</td>
+            </tr>
+            <tr>
+              <td>자동 혜택만 차감</td>
+              <td>S03, S04</td>
+              <td>지역사랑 휴가지원 사업(반값 여행)만 비용에서 차감되고 숙박 세일은 별도 표시된다.</td>
+            </tr>
+            <tr>
+              <td>저장 계획 조회</td>
+              <td>S04</td>
+              <td>저장된 강릉 1박 2일 계획의 총 비용, 할인액, 1인당 예상 비용을 확인할 수 있다.</td>
+            </tr>
+            <tr>
+              <td>데이터 제공 정책</td>
+              <td>전 화면</td>
+              <td>화면에서 실시간 크롤링하지 않고 DB 저장 데이터를 API로 조회한다는 정책을 따른다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subsection grid-2">
+        <article class="callout">
+          MVP 기준 계산값: 총 비용 392,000원, 자동 적용 혜택 -26,000원, 최종 예상 비용 366,000원, 1인당 예상 비용 91,500원.
+        </article>
+        <article class="callout warning">
+          제외 범위: 자동 코스 추천, 실제 경로 탐색, 숙소 예약, 교통 예약, 결제, 리뷰, 커뮤니티, 친구 공동 편집, AI 챗봇, 관리자 페이지, 실시간 크롤링.
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">혜택루트 화면정의서 · 요구사항정의서 기반 정리본</p>
+  </main>
+  <template id="preview-s01">
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>혜택루트 - 로그인</title>
+  <style>
+:root {
+  --bg: oklch(98.5% 0.018 185);
+  --surface: oklch(100% 0 0);
+  --surface-soft: oklch(96.5% 0.018 190);
+  --fg: oklch(19% 0.03 235);
+  --muted: oklch(48% 0.025 235);
+  --muted-2: oklch(62% 0.02 230);
+  --border: oklch(90% 0.014 210);
+  --accent: oklch(57% 0.13 162);
+  --accent-strong: oklch(49% 0.15 162);
+  --secondary: oklch(58% 0.14 235);
+  --warn: oklch(70% 0.14 78);
+  --danger: oklch(58% 0.16 28);
+  --auto: oklch(59% 0.14 150);
+  --reference: oklch(58% 0.13 235);
+  --external: oklch(63% 0.14 82);
+  --shadow: 0 18px 50px rgba(30, 55, 74, 0.12);
+  --font-display: "Avenir Next", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 10%, oklch(92% 0.07 178 / 0.42), transparent 32%),
+    linear-gradient(135deg, var(--bg), oklch(97% 0.012 222));
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+button,
+a,
+label,
+.chip,
+.badge {
+  word-break: keep-all;
+}
+
+.button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fg);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(21, 35, 47, 0.16);
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button.secondary {
+  background: var(--surface-soft);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, var(--accent), var(--secondary));
+  color: white;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.chip,
+.badge {
+  min-height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  background: oklch(100% 0 0 / 0.76);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.active,
+.badge.auto {
+  border-color: oklch(78% 0.08 158);
+  background: oklch(94% 0.045 158);
+  color: oklch(34% 0.1 158);
+}
+
+.badge.reference {
+  border-color: oklch(78% 0.075 235);
+  background: oklch(94% 0.04 235);
+  color: oklch(37% 0.11 235);
+}
+
+.badge.external {
+  border-color: oklch(82% 0.09 80);
+  background: oklch(96% 0.05 86);
+  color: oklch(42% 0.1 80);
+}
+
+.badge {
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.card {
+  background: oklch(100% 0 0 / 0.82);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hyperframes {
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.hf-header {
+  max-width: 1680px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.hf-header h1 {
+  margin: 18px 0 12px;
+  max-width: 830px;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.hf-header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hf-flow {
+  justify-self: end;
+  min-width: 280px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.7);
+}
+
+.hf-flow strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hf-flow ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.frame-grid {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.frame-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: oklch(100% 0 0 / 0.78);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.frame-top {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-top h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.frame-top a {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.frame-viewport {
+  height: clamp(760px, 82vh, 940px);
+  overflow: hidden;
+  background: oklch(95% 0.01 220);
+}
+
+.frame-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 5%, oklch(92% 0.055 170 / 0.5), transparent 24%),
+    linear-gradient(135deg, oklch(98.5% 0.018 185), oklch(96.5% 0.014 225));
+}
+
+.screen-shell {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.78);
+  box-shadow: 0 10px 30px rgba(29, 56, 72, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-actions,
+.filters-row,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-grid {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(340px, 0.82fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.login-hero,
+.login-panel {
+  padding: clamp(28px, 5vw, 58px);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 680px;
+}
+
+.login-hero h1 {
+  margin: 24px 0 18px;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.login-hero p {
+  margin: 0;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.route-preview {
+  margin-top: 42px;
+  min-height: 260px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, oklch(100% 0 0 / 0.7), oklch(94% 0.04 180 / 0.78)),
+    repeating-linear-gradient(45deg, transparent 0 22px, oklch(88% 0.025 210 / 0.44) 22px 23px);
+  position: relative;
+  overflow: hidden;
+}
+
+.route-preview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-dot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(24, 54, 68, 0.18);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.route-dot:nth-of-type(1) { left: 14%; top: 28%; }
+.route-dot:nth-of-type(2) { left: 47%; top: 18%; color: var(--secondary); }
+.route-dot:nth-of-type(3) { left: 69%; top: 58%; color: oklch(45% 0.12 80); }
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 10px 12px;
+  outline: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: oklch(70% 0.1 170);
+  box-shadow: 0 0 0 4px oklch(88% 0.05 170 / 0.55);
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.95fr) minmax(400px, 1fr);
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.setup-main,
+.setup-preview,
+.saved-sidebar,
+.saved-detail {
+  padding: 22px;
+}
+
+.section-title {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h2,
+.section-title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option {
+  min-height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--fg);
+  font-weight: 800;
+}
+
+.option.active {
+  border-color: oklch(75% 0.09 160);
+  background: oklch(94% 0.045 160);
+  color: oklch(34% 0.11 160);
+}
+
+.setup-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-tile {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.summary-tile > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.summary-tile strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.planner-shell {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) minmax(620px, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.planner-panel,
+.map-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planner-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.planner-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-scroll {
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.day-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: oklch(100% 0 0 / 0.76);
+  overflow: hidden;
+}
+
+.day-head {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-head strong {
+  font-size: 15px;
+}
+
+.items {
+  min-height: 86px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 18px 10px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.plan-item {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+
+.plan-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-item h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.plan-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.receipt {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: oklch(99% 0.006 190 / 0.9);
+  display: grid;
+  gap: 10px;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.receipt-row.total {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.receipt-row.good {
+  color: oklch(37% 0.13 158);
+}
+
+.map-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.map-toolbar {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 35%, oklch(90% 0.06 176 / 0.8) 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 62%, oklch(92% 0.045 215 / 0.86) 0 13%, transparent 14%),
+    linear-gradient(135deg, oklch(96% 0.018 180), oklch(94% 0.02 225));
+}
+
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(28deg, transparent 0 44%, oklch(100% 0 0 / 0.55) 44.5% 46%, transparent 46.5%),
+    linear-gradient(132deg, transparent 0 35%, oklch(100% 0 0 / 0.45) 35.5% 37%, transparent 37.5%),
+    repeating-linear-gradient(0deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px);
+}
+
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  min-width: 112px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px 7px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 14px 30px rgba(23, 46, 62, 0.18);
+  font-size: 13px;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.pin span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+}
+
+.pin.festival span { background: var(--secondary); }
+.pin.stay span { background: var(--warn); color: var(--fg); }
+.pin.experience span { background: oklch(58% 0.15 315); }
+.pin.active {
+  outline: 4px solid oklch(86% 0.07 160 / 0.75);
+}
+
+.detail-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100% - 36px));
+  padding: 18px;
+  z-index: 4;
+}
+
+.detail-card h3 {
+  margin: 8px 0 8px;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.detail-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.benefit-meta {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.benefit-meta span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.benefit-meta strong {
+  color: var(--fg);
+  line-height: 1.45;
+}
+
+.manual-form {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  gap: 8px;
+}
+
+.manual-form.open {
+  display: grid;
+}
+
+.saved-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.saved-trip {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 14px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+
+.saved-trip.active {
+  border-color: oklch(73% 0.09 160);
+  background: oklch(95% 0.04 160);
+}
+
+.receipt-paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(90deg, oklch(82% 0.03 200), oklch(82% 0.03 200) 9px, transparent 9px, transparent 18px) border-box;
+  border: 10px solid transparent;
+  box-shadow: var(--shadow);
+}
+
+.receipt-paper h1 {
+  margin: 6px 0 4px;
+  font-size: 34px;
+}
+
+.receipt-table {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.receipt-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-line strong:first-child {
+  white-space: nowrap;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.benefit-box {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.benefit-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.benefit-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .hf-header,
+  .frame-grid,
+  .login-grid,
+  .setup-layout,
+  .planner-workspace,
+  .saved-layout,
+  .benefit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hf-flow {
+    justify-self: stretch;
+  }
+
+  .planner-workspace {
+    min-height: auto;
+  }
+
+  .map-canvas {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hyperframes,
+  .screen-shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .frame-viewport {
+    height: min(760px, 82vh);
+  }
+
+  .login-hero {
+    min-height: auto;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    left: 14px;
+    width: auto;
+    max-height: none;
+  }
+
+  .map-canvas {
+    min-height: 820px;
+  }
+
+  .pin {
+    min-width: max-content;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .pin[data-place="ojukheon"] {
+    left: 28% !important;
+    top: 54% !important;
+  }
+
+  .pin[data-place="coffee"] {
+    left: 68% !important;
+    top: 50% !important;
+  }
+
+  .pin[data-place="workshop"] {
+    left: 36% !important;
+    top: 78% !important;
+  }
+
+  .pin[data-place="guesthouse"] {
+    left: 75% !important;
+    top: 72% !important;
+  }
+
+  .summary-tile strong {
+    font-size: 19px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .receipt-paper {
+    padding: 24px;
+  }
+
+  .receipt-line {
+    gap: 10px;
+  }
+}
+
+  </style>
+</head>
+<body class="screen">
+  <main class="screen-shell login-grid">
+    <section class="card login-hero" aria-labelledby="login-title">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">ㅎ</span>
+          <span>혜택루트</span>
+        </div>
+        <h1 id="login-title">친구 여행, 혜택까지 보고 정하세요</h1>
+        <p>
+          지도에서 관광지와 축제, 혜택 숙박지를 고르면 Day별 일정과 예상 비용이 바로 정리됩니다.
+          지역사랑 휴가지원 사업(반값 여행)은 자동 차감하고, 인구감소지역 특별 할인 및 숙박 세일은 신청 필요 혜택으로 따로 보여줘 계획이 흔들리지 않습니다.
+        </p>
+      </div>
+      <div class="route-preview" aria-label="지도에서 플래너로 이어지는 여행 흐름">
+        <svg viewBox="0 0 800 260" aria-hidden="true">
+          <path d="M120 126 C260 60 335 82 430 102 C540 128 570 210 705 172" fill="none" stroke="oklch(59% 0.14 162)" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 16"/>
+        </svg>
+        <span class="route-dot">관광</span>
+        <span class="route-dot">축제</span>
+        <span class="route-dot">숙박</span>
+      </div>
+    </section>
+
+    <section class="card login-panel" aria-labelledby="login-form-title">
+      <div class="eyebrow">Travel planner</div>
+      <h2 id="login-form-title">여행 계획 시작하기</h2>
+      <p class="muted">강원, 1박 2일, 4명 기준 예시 플랜으로 바로 들어갈 수 있습니다.</p>
+
+      <form class="form-stack" id="loginForm">
+        <div class="field">
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" value="friend-trip@example.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">비밀번호</label>
+          <input id="password" name="password" type="password" value="planner2026" autocomplete="current-password" required />
+        </div>
+        <button class="button primary" type="submit">로그인하고 조건 입력</button>
+        <a class="button secondary" href="#screen-s02" target="_parent">예시 플랜으로 둘러보기</a>
+        <p class="muted" id="loginMessage" role="status">회원가입 후 저장한 여행 계획을 다시 불러올 수 있습니다.</p>
+      </form>
+
+      <div class="row" style="margin-top: 22px;">
+        <span class="badge auto">반값 여행 자동 차감</span>
+        <span class="badge reference">특별 할인 조건 확인</span>
+        <span class="badge external">숙박 세일 신청 필요</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('loginMessage');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (!email.includes('@')) {
+        message.textContent = '이메일 형식을 확인해 주세요.';
+        message.style.color = 'var(--danger)';
+        return;
+      }
+      message.textContent = '로그인 완료. 여행 조건 입력 화면으로 이동할 준비가 됐습니다.';
+      message.style.color = 'var(--accent-strong)';
+    });
+  </script>
+</body>
+</html>
+  </template>
+  <template id="preview-s02">
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>혜택루트 - 여행 조건</title>
+  <style>
+:root {
+  --bg: oklch(98.5% 0.018 185);
+  --surface: oklch(100% 0 0);
+  --surface-soft: oklch(96.5% 0.018 190);
+  --fg: oklch(19% 0.03 235);
+  --muted: oklch(48% 0.025 235);
+  --muted-2: oklch(62% 0.02 230);
+  --border: oklch(90% 0.014 210);
+  --accent: oklch(57% 0.13 162);
+  --accent-strong: oklch(49% 0.15 162);
+  --secondary: oklch(58% 0.14 235);
+  --warn: oklch(70% 0.14 78);
+  --danger: oklch(58% 0.16 28);
+  --auto: oklch(59% 0.14 150);
+  --reference: oklch(58% 0.13 235);
+  --external: oklch(63% 0.14 82);
+  --shadow: 0 18px 50px rgba(30, 55, 74, 0.12);
+  --font-display: "Avenir Next", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 10%, oklch(92% 0.07 178 / 0.42), transparent 32%),
+    linear-gradient(135deg, var(--bg), oklch(97% 0.012 222));
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+button,
+a,
+label,
+.chip,
+.badge {
+  word-break: keep-all;
+}
+
+.button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fg);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(21, 35, 47, 0.16);
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button.secondary {
+  background: var(--surface-soft);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, var(--accent), var(--secondary));
+  color: white;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.chip,
+.badge {
+  min-height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  background: oklch(100% 0 0 / 0.76);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.active,
+.badge.auto {
+  border-color: oklch(78% 0.08 158);
+  background: oklch(94% 0.045 158);
+  color: oklch(34% 0.1 158);
+}
+
+.badge.reference {
+  border-color: oklch(78% 0.075 235);
+  background: oklch(94% 0.04 235);
+  color: oklch(37% 0.11 235);
+}
+
+.badge.external {
+  border-color: oklch(82% 0.09 80);
+  background: oklch(96% 0.05 86);
+  color: oklch(42% 0.1 80);
+}
+
+.badge {
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.card {
+  background: oklch(100% 0 0 / 0.82);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hyperframes {
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.hf-header {
+  max-width: 1680px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.hf-header h1 {
+  margin: 18px 0 12px;
+  max-width: 830px;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.hf-header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hf-flow {
+  justify-self: end;
+  min-width: 280px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.7);
+}
+
+.hf-flow strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hf-flow ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.frame-grid {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.frame-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: oklch(100% 0 0 / 0.78);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.frame-top {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-top h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.frame-top a {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.frame-viewport {
+  height: clamp(760px, 82vh, 940px);
+  overflow: hidden;
+  background: oklch(95% 0.01 220);
+}
+
+.frame-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 5%, oklch(92% 0.055 170 / 0.5), transparent 24%),
+    linear-gradient(135deg, oklch(98.5% 0.018 185), oklch(96.5% 0.014 225));
+}
+
+.screen-shell {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.78);
+  box-shadow: 0 10px 30px rgba(29, 56, 72, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-actions,
+.filters-row,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-grid {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(340px, 0.82fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.login-hero,
+.login-panel {
+  padding: clamp(28px, 5vw, 58px);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 680px;
+}
+
+.login-hero h1 {
+  margin: 24px 0 18px;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.login-hero p {
+  margin: 0;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.route-preview {
+  margin-top: 42px;
+  min-height: 260px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, oklch(100% 0 0 / 0.7), oklch(94% 0.04 180 / 0.78)),
+    repeating-linear-gradient(45deg, transparent 0 22px, oklch(88% 0.025 210 / 0.44) 22px 23px);
+  position: relative;
+  overflow: hidden;
+}
+
+.route-preview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-dot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(24, 54, 68, 0.18);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.route-dot:nth-of-type(1) { left: 14%; top: 28%; }
+.route-dot:nth-of-type(2) { left: 47%; top: 18%; color: var(--secondary); }
+.route-dot:nth-of-type(3) { left: 69%; top: 58%; color: oklch(45% 0.12 80); }
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 10px 12px;
+  outline: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: oklch(70% 0.1 170);
+  box-shadow: 0 0 0 4px oklch(88% 0.05 170 / 0.55);
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.95fr) minmax(400px, 1fr);
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.setup-main,
+.setup-preview,
+.saved-sidebar,
+.saved-detail {
+  padding: 22px;
+}
+
+.section-title {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h2,
+.section-title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option {
+  min-height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--fg);
+  font-weight: 800;
+}
+
+.option.active {
+  border-color: oklch(75% 0.09 160);
+  background: oklch(94% 0.045 160);
+  color: oklch(34% 0.11 160);
+}
+
+.setup-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-tile {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.summary-tile > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.summary-tile strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.planner-shell {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) minmax(620px, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.planner-panel,
+.map-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planner-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.planner-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-scroll {
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.day-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: oklch(100% 0 0 / 0.76);
+  overflow: hidden;
+}
+
+.day-head {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-head strong {
+  font-size: 15px;
+}
+
+.items {
+  min-height: 86px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 18px 10px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.plan-item {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+
+.plan-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-item h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.plan-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.receipt {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: oklch(99% 0.006 190 / 0.9);
+  display: grid;
+  gap: 10px;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.receipt-row.total {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.receipt-row.good {
+  color: oklch(37% 0.13 158);
+}
+
+.map-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.map-toolbar {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 35%, oklch(90% 0.06 176 / 0.8) 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 62%, oklch(92% 0.045 215 / 0.86) 0 13%, transparent 14%),
+    linear-gradient(135deg, oklch(96% 0.018 180), oklch(94% 0.02 225));
+}
+
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(28deg, transparent 0 44%, oklch(100% 0 0 / 0.55) 44.5% 46%, transparent 46.5%),
+    linear-gradient(132deg, transparent 0 35%, oklch(100% 0 0 / 0.45) 35.5% 37%, transparent 37.5%),
+    repeating-linear-gradient(0deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px);
+}
+
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  min-width: 112px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px 7px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 14px 30px rgba(23, 46, 62, 0.18);
+  font-size: 13px;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.pin span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+}
+
+.pin.festival span { background: var(--secondary); }
+.pin.stay span { background: var(--warn); color: var(--fg); }
+.pin.experience span { background: oklch(58% 0.15 315); }
+.pin.active {
+  outline: 4px solid oklch(86% 0.07 160 / 0.75);
+}
+
+.detail-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100% - 36px));
+  padding: 18px;
+  z-index: 4;
+}
+
+.detail-card h3 {
+  margin: 8px 0 8px;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.detail-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.benefit-meta {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.benefit-meta span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.benefit-meta strong {
+  color: var(--fg);
+  line-height: 1.45;
+}
+
+.manual-form {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  gap: 8px;
+}
+
+.manual-form.open {
+  display: grid;
+}
+
+.saved-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.saved-trip {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 14px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+
+.saved-trip.active {
+  border-color: oklch(73% 0.09 160);
+  background: oklch(95% 0.04 160);
+}
+
+.receipt-paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(90deg, oklch(82% 0.03 200), oklch(82% 0.03 200) 9px, transparent 9px, transparent 18px) border-box;
+  border: 10px solid transparent;
+  box-shadow: var(--shadow);
+}
+
+.receipt-paper h1 {
+  margin: 6px 0 4px;
+  font-size: 34px;
+}
+
+.receipt-table {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.receipt-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-line strong:first-child {
+  white-space: nowrap;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.benefit-box {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.benefit-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.benefit-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .hf-header,
+  .frame-grid,
+  .login-grid,
+  .setup-layout,
+  .planner-workspace,
+  .saved-layout,
+  .benefit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hf-flow {
+    justify-self: stretch;
+  }
+
+  .planner-workspace {
+    min-height: auto;
+  }
+
+  .map-canvas {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hyperframes,
+  .screen-shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .frame-viewport {
+    height: min(760px, 82vh);
+  }
+
+  .login-hero {
+    min-height: auto;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    left: 14px;
+    width: auto;
+    max-height: none;
+  }
+
+  .map-canvas {
+    min-height: 820px;
+  }
+
+  .pin {
+    min-width: max-content;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .pin[data-place="ojukheon"] {
+    left: 28% !important;
+    top: 54% !important;
+  }
+
+  .pin[data-place="coffee"] {
+    left: 68% !important;
+    top: 50% !important;
+  }
+
+  .pin[data-place="workshop"] {
+    left: 36% !important;
+    top: 78% !important;
+  }
+
+  .pin[data-place="guesthouse"] {
+    left: 75% !important;
+    top: 72% !important;
+  }
+
+  .summary-tile strong {
+    font-size: 19px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .receipt-paper {
+    padding: 24px;
+  }
+
+  .receipt-line {
+    gap: 10px;
+  }
+}
+
+  </style>
+</head>
+<body class="screen">
+  <main class="screen-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">ㅎ</span>
+        <span>혜택루트</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="button ghost small" href="#screen-s01" target="_parent">이전</a>
+        <a class="button primary small" href="#screen-s03" target="_parent">지도에서 장소 찾기</a>
+      </div>
+    </header>
+
+    <div class="setup-layout">
+      <section class="card setup-main" aria-labelledby="setup-title">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">Trip condition</div>
+            <h1 id="setup-title">친구 여행 조건</h1>
+          </div>
+          <span class="chip active">1박 2일</span>
+        </div>
+
+        <div class="form-stack">
+          <div>
+            <div class="field" style="margin-bottom: 10px;">
+              <label>지역</label>
+            </div>
+            <div class="option-grid" data-group="region">
+              <button class="option active" type="button">강원</button>
+              <button class="option" type="button">부산</button>
+              <button class="option" type="button">전남</button>
+              <button class="option" type="button">제주</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1; min-width: 180px;">
+              <label for="start">출발일</label>
+              <input id="start" type="date" value="2026-06-20" />
+            </div>
+            <div class="field" style="flex:1; min-width: 180px;">
+              <label for="end">도착일</label>
+              <input id="end" type="date" value="2026-06-21" />
+            </div>
+          </div>
+
+          <div>
+            <div class="field" style="margin-bottom: 10px;">
+              <label>혜택 종류</label>
+            </div>
+            <div class="option-grid" data-group="benefits">
+              <button class="option active" type="button">반값 여행</button>
+              <button class="option active" type="button">인구감소지역 특별 할인</button>
+              <button class="option active" type="button">숙박 세일</button>
+              <button class="option" type="button">교통 패스</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field" style="margin-bottom: 10px;">
+              <label>관심 테마</label>
+            </div>
+            <div class="option-grid" data-group="themes">
+              <button class="option active" type="button">축제</button>
+              <button class="option active" type="button">체험</button>
+              <button class="option" type="button">카페</button>
+              <button class="option" type="button">바다</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1; min-width: 160px;">
+              <label for="people">인원수</label>
+              <input id="people" type="number" min="1" value="4" />
+            </div>
+            <div class="field" style="flex:1; min-width: 180px;">
+              <label for="budget">1인당 예산</label>
+              <input id="budget" type="number" min="10000" step="10000" value="100000" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card setup-preview" aria-labelledby="preview-title">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">Search preview</div>
+            <h2 id="preview-title">지도에 표시될 항목</h2>
+          </div>
+        </div>
+        <div class="setup-summary">
+          <div class="summary-tile">
+            <span>검색 지역</span>
+            <strong id="regionSummary">강원</strong>
+          </div>
+          <div class="summary-tile">
+            <span>예산 범위</span>
+            <strong><span class="nowrap"><span id="peopleSummary">4</span>명 · 1인</span> <span class="money" id="budgetSummary">100,000원</span></strong>
+          </div>
+          <div class="summary-tile">
+            <span>지도 핀</span>
+            <strong>관광지 · 축제 · 혜택 숙박업소</strong>
+          </div>
+          <div class="summary-tile">
+            <span>계산 방식</span>
+            <strong>반값 여행만 자동 차감</strong>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 18px;">
+          <span class="badge auto">지역사랑 휴가지원 사업(반값 여행)</span>
+          <span class="badge external">인구감소지역 특별 할인 및 숙박 세일</span>
+          <span class="badge reference">대상 지역·기간 조건 확인</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const money = new Intl.NumberFormat('ko-KR');
+    document.querySelectorAll('[data-group]').forEach((group) => {
+      group.addEventListener('click', (event) => {
+        const button = event.target.closest('.option');
+        if (!button) return;
+        if (group.dataset.group === 'region') {
+          group.querySelectorAll('.option').forEach((item) => item.classList.remove('active'));
+        }
+        button.classList.toggle('active', true);
+        updateSummary();
+      });
+    });
+
+    const people = document.getElementById('people');
+    const budget = document.getElementById('budget');
+    people.addEventListener('input', updateSummary);
+    budget.addEventListener('input', updateSummary);
+
+    function updateSummary() {
+      const region = document.querySelector('[data-group="region"] .option.active')?.textContent || '강원';
+      document.getElementById('regionSummary').textContent = region;
+      document.getElementById('peopleSummary').textContent = people.value || '4';
+      document.getElementById('budgetSummary').textContent = money.format(Number(budget.value || 0)) + '원';
+    }
+  </script>
+</body>
+</html>
+  </template>
+  <template id="preview-s03">
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>혜택루트 - 지도 플래너</title>
+  <style>
+:root {
+  --bg: oklch(98.5% 0.018 185);
+  --surface: oklch(100% 0 0);
+  --surface-soft: oklch(96.5% 0.018 190);
+  --fg: oklch(19% 0.03 235);
+  --muted: oklch(48% 0.025 235);
+  --muted-2: oklch(62% 0.02 230);
+  --border: oklch(90% 0.014 210);
+  --accent: oklch(57% 0.13 162);
+  --accent-strong: oklch(49% 0.15 162);
+  --secondary: oklch(58% 0.14 235);
+  --warn: oklch(70% 0.14 78);
+  --danger: oklch(58% 0.16 28);
+  --auto: oklch(59% 0.14 150);
+  --reference: oklch(58% 0.13 235);
+  --external: oklch(63% 0.14 82);
+  --shadow: 0 18px 50px rgba(30, 55, 74, 0.12);
+  --font-display: "Avenir Next", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 10%, oklch(92% 0.07 178 / 0.42), transparent 32%),
+    linear-gradient(135deg, var(--bg), oklch(97% 0.012 222));
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+button,
+a,
+label,
+.chip,
+.badge {
+  word-break: keep-all;
+}
+
+.button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fg);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(21, 35, 47, 0.16);
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button.secondary {
+  background: var(--surface-soft);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, var(--accent), var(--secondary));
+  color: white;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.chip,
+.badge {
+  min-height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  background: oklch(100% 0 0 / 0.76);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.active,
+.badge.auto {
+  border-color: oklch(78% 0.08 158);
+  background: oklch(94% 0.045 158);
+  color: oklch(34% 0.1 158);
+}
+
+.badge.reference {
+  border-color: oklch(78% 0.075 235);
+  background: oklch(94% 0.04 235);
+  color: oklch(37% 0.11 235);
+}
+
+.badge.external {
+  border-color: oklch(82% 0.09 80);
+  background: oklch(96% 0.05 86);
+  color: oklch(42% 0.1 80);
+}
+
+.badge {
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.card {
+  background: oklch(100% 0 0 / 0.82);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hyperframes {
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.hf-header {
+  max-width: 1680px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.hf-header h1 {
+  margin: 18px 0 12px;
+  max-width: 830px;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.hf-header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hf-flow {
+  justify-self: end;
+  min-width: 280px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.7);
+}
+
+.hf-flow strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hf-flow ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.frame-grid {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.frame-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: oklch(100% 0 0 / 0.78);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.frame-top {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-top h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.frame-top a {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.frame-viewport {
+  height: clamp(760px, 82vh, 940px);
+  overflow: hidden;
+  background: oklch(95% 0.01 220);
+}
+
+.frame-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 5%, oklch(92% 0.055 170 / 0.5), transparent 24%),
+    linear-gradient(135deg, oklch(98.5% 0.018 185), oklch(96.5% 0.014 225));
+}
+
+.screen-shell {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.78);
+  box-shadow: 0 10px 30px rgba(29, 56, 72, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-actions,
+.filters-row,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-grid {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(340px, 0.82fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.login-hero,
+.login-panel {
+  padding: clamp(28px, 5vw, 58px);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 680px;
+}
+
+.login-hero h1 {
+  margin: 24px 0 18px;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.login-hero p {
+  margin: 0;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.route-preview {
+  margin-top: 42px;
+  min-height: 260px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, oklch(100% 0 0 / 0.7), oklch(94% 0.04 180 / 0.78)),
+    repeating-linear-gradient(45deg, transparent 0 22px, oklch(88% 0.025 210 / 0.44) 22px 23px);
+  position: relative;
+  overflow: hidden;
+}
+
+.route-preview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-dot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(24, 54, 68, 0.18);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.route-dot:nth-of-type(1) { left: 14%; top: 28%; }
+.route-dot:nth-of-type(2) { left: 47%; top: 18%; color: var(--secondary); }
+.route-dot:nth-of-type(3) { left: 69%; top: 58%; color: oklch(45% 0.12 80); }
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 10px 12px;
+  outline: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: oklch(70% 0.1 170);
+  box-shadow: 0 0 0 4px oklch(88% 0.05 170 / 0.55);
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.95fr) minmax(400px, 1fr);
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.setup-main,
+.setup-preview,
+.saved-sidebar,
+.saved-detail {
+  padding: 22px;
+}
+
+.section-title {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h2,
+.section-title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option {
+  min-height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--fg);
+  font-weight: 800;
+}
+
+.option.active {
+  border-color: oklch(75% 0.09 160);
+  background: oklch(94% 0.045 160);
+  color: oklch(34% 0.11 160);
+}
+
+.setup-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-tile {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.summary-tile > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.summary-tile strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.planner-shell {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) minmax(620px, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.planner-panel,
+.map-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planner-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.planner-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-scroll {
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.day-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: oklch(100% 0 0 / 0.76);
+  overflow: hidden;
+}
+
+.day-head {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-head strong {
+  font-size: 15px;
+}
+
+.items {
+  min-height: 86px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 18px 10px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.plan-item {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+
+.plan-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-item h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.plan-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.receipt {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: oklch(99% 0.006 190 / 0.9);
+  display: grid;
+  gap: 10px;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.receipt-row.total {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.receipt-row.good {
+  color: oklch(37% 0.13 158);
+}
+
+.map-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.map-toolbar {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 35%, oklch(90% 0.06 176 / 0.8) 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 62%, oklch(92% 0.045 215 / 0.86) 0 13%, transparent 14%),
+    linear-gradient(135deg, oklch(96% 0.018 180), oklch(94% 0.02 225));
+}
+
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(28deg, transparent 0 44%, oklch(100% 0 0 / 0.55) 44.5% 46%, transparent 46.5%),
+    linear-gradient(132deg, transparent 0 35%, oklch(100% 0 0 / 0.45) 35.5% 37%, transparent 37.5%),
+    repeating-linear-gradient(0deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px);
+}
+
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  min-width: 112px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px 7px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 14px 30px rgba(23, 46, 62, 0.18);
+  font-size: 13px;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.pin span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+}
+
+.pin.festival span { background: var(--secondary); }
+.pin.stay span { background: var(--warn); color: var(--fg); }
+.pin.experience span { background: oklch(58% 0.15 315); }
+.pin.active {
+  outline: 4px solid oklch(86% 0.07 160 / 0.75);
+}
+
+.detail-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100% - 36px));
+  padding: 18px;
+  z-index: 4;
+}
+
+.detail-card h3 {
+  margin: 8px 0 8px;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.detail-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.benefit-meta {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.benefit-meta span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.benefit-meta strong {
+  color: var(--fg);
+  line-height: 1.45;
+}
+
+.manual-form {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  gap: 8px;
+}
+
+.manual-form.open {
+  display: grid;
+}
+
+.saved-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.saved-trip {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 14px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+
+.saved-trip.active {
+  border-color: oklch(73% 0.09 160);
+  background: oklch(95% 0.04 160);
+}
+
+.receipt-paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(90deg, oklch(82% 0.03 200), oklch(82% 0.03 200) 9px, transparent 9px, transparent 18px) border-box;
+  border: 10px solid transparent;
+  box-shadow: var(--shadow);
+}
+
+.receipt-paper h1 {
+  margin: 6px 0 4px;
+  font-size: 34px;
+}
+
+.receipt-table {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.receipt-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-line strong:first-child {
+  white-space: nowrap;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.benefit-box {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.benefit-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.benefit-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .hf-header,
+  .frame-grid,
+  .login-grid,
+  .setup-layout,
+  .planner-workspace,
+  .saved-layout,
+  .benefit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hf-flow {
+    justify-self: stretch;
+  }
+
+  .planner-workspace {
+    min-height: auto;
+  }
+
+  .map-canvas {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hyperframes,
+  .screen-shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .frame-viewport {
+    height: min(760px, 82vh);
+  }
+
+  .login-hero {
+    min-height: auto;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    left: 14px;
+    width: auto;
+    max-height: none;
+  }
+
+  .map-canvas {
+    min-height: 820px;
+  }
+
+  .pin {
+    min-width: max-content;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .pin[data-place="ojukheon"] {
+    left: 28% !important;
+    top: 54% !important;
+  }
+
+  .pin[data-place="coffee"] {
+    left: 68% !important;
+    top: 50% !important;
+  }
+
+  .pin[data-place="workshop"] {
+    left: 36% !important;
+    top: 78% !important;
+  }
+
+  .pin[data-place="guesthouse"] {
+    left: 75% !important;
+    top: 72% !important;
+  }
+
+  .summary-tile strong {
+    font-size: 19px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .receipt-paper {
+    padding: 24px;
+  }
+
+  .receipt-line {
+    gap: 10px;
+  }
+}
+
+  </style>
+</head>
+<body class="screen">
+  <main class="screen-shell planner-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">ㅎ</span>
+        <span>혜택루트</span>
+      </div>
+      <nav class="filters-row" aria-label="여행 필터">
+        <span class="chip active">강원</span>
+        <span class="chip active">1박 2일</span>
+        <span class="chip active">4명</span>
+        <span class="chip active">1인 100,000원</span>
+        <span class="chip">반값 여행 · 숙박 세일</span>
+      </nav>
+      <div class="topbar-actions">
+        <a class="button ghost small" href="#screen-s02" target="_parent">조건 수정</a>
+        <a class="button primary small" href="#screen-s04" target="_parent">여행 저장</a>
+      </div>
+    </header>
+
+    <div class="planner-workspace">
+      <aside class="card planner-panel" aria-label="여행 플래너">
+        <div class="planner-header">
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">Planner</div>
+              <h1>강릉 1박 2일</h1>
+            </div>
+          </div>
+          <div class="row">
+            <button class="button secondary small" type="button" data-open-manual="stay">숙박 추가</button>
+            <button class="button secondary small" type="button" data-open-manual="transport">교통 추가</button>
+          </div>
+          <form class="manual-form" id="manualForm">
+            <div class="row">
+              <div class="field" style="flex:1; min-width: 130px;">
+                <label for="manualTitle">항목명</label>
+                <input id="manualTitle" type="text" />
+              </div>
+              <div class="field" style="width: 145px;">
+                <label for="manualCost">비용</label>
+                <input id="manualCost" type="number" min="0" step="1000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="manualMemo">메모</label>
+              <input id="manualMemo" type="text" />
+            </div>
+            <button class="button primary small" type="submit">플래너에 추가</button>
+          </form>
+        </div>
+
+        <div class="planner-scroll">
+          <section class="day-card">
+            <div class="day-head">
+              <strong>Day 1 · 6월 20일</strong>
+              <span class="chip">관광 · 축제</span>
+            </div>
+            <div class="items" id="day1"></div>
+          </section>
+
+          <section class="day-card">
+            <div class="day-head">
+              <strong>Day 2 · 6월 21일</strong>
+              <span class="chip">숙박 · 이동</span>
+            </div>
+            <div class="items" id="day2"></div>
+          </section>
+        </div>
+
+        <section class="receipt" aria-live="polite">
+          <div class="receipt-row">
+            <span>총 비용</span>
+            <strong class="money" id="grossTotal">0원</strong>
+          </div>
+          <div class="receipt-row good">
+            <span>자동 적용 혜택</span>
+            <strong class="money" id="discountTotal">0원</strong>
+          </div>
+          <div class="receipt-row total">
+            <span>최종 예상 비용</span>
+            <strong class="money" id="finalTotal">0원</strong>
+          </div>
+          <div class="receipt-row">
+            <span>1인당 예상 비용</span>
+            <strong class="money" id="perPerson">0원</strong>
+          </div>
+          <div class="receipt-row good">
+            <span>1인당 예산 대비</span>
+            <strong class="money" id="budgetDelta">0원 여유</strong>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card map-panel" aria-label="지도">
+        <div class="map-toolbar">
+          <div>
+            <div class="eyebrow">Benefit map</div>
+            <strong>지도에서 장소를 고르면 왼쪽 일정과 영수증이 갱신됩니다</strong>
+          </div>
+          <div class="row">
+            <span class="badge auto">반값 여행 자동 차감</span>
+            <span class="badge reference">특별 할인 조건 확인</span>
+            <span class="badge external">숙박 세일 신청 필요</span>
+          </div>
+        </div>
+
+        <div class="map-canvas">
+          <svg class="route-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M25 35 C38 23 53 29 62 45 C72 63 66 73 82 69" fill="none" stroke="oklch(57% 0.13 162 / 0.55)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+          </svg>
+          <button class="pin active" type="button" data-place="ojukheon" style="left: 20%; top: 31%;"><span>관</span>오죽헌</button>
+          <button class="pin festival" type="button" data-place="coffee" style="left: 53%; top: 25%;"><span>축</span>커피축제</button>
+          <button class="pin stay" type="button" data-place="guesthouse" style="left: 73%; top: 62%;"><span>숙</span>혜택 숙박</button>
+          <button class="pin experience" type="button" data-place="workshop" style="left: 38%; top: 62%;"><span>체</span>로컬 체험</button>
+
+          <article class="card detail-card" id="detailCard" aria-live="polite"></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const formatter = new Intl.NumberFormat('ko-KR');
+    const headcount = 4;
+    const budgetPerPerson = 100000;
+    const places = {
+      ojukheon: {
+        id: 'ojukheon',
+        title: '오죽헌',
+        category: '관광지',
+        address: '강원 강릉시 율곡로3139번길 24',
+        description: '지역사랑 휴가지원 사업(반값 여행) 대상 관광지로 데모 DB에 미리 연결된 장소입니다.',
+        cost: 12000,
+        discount: 6000,
+        benefit: '지역사랑 휴가지원 사업(반값 여행)',
+        condition: '대상 관광지 입장료 50% 지원 · 자동 계산',
+        method: '영수증에서 바로 차감',
+        badge: 'auto',
+        day: 1
+      },
+      coffee: {
+        id: 'coffee',
+        title: '강릉 커피축제 체험',
+        category: '축제',
+        address: '강릉시 일대 축제장',
+        description: '지역사랑 휴가지원 사업(반값 여행)의 축제·체험 지원 항목으로 연결된 일정입니다.',
+        cost: 40000,
+        discount: 20000,
+        benefit: '지역사랑 휴가지원 사업(반값 여행)',
+        condition: '축제 체험비 50% 지원 · 자동 계산',
+        method: '영수증에서 바로 차감',
+        badge: 'auto',
+        day: 1
+      },
+      guesthouse: {
+        id: 'guesthouse',
+        title: '강릉 게스트하우스',
+        category: '혜택 숙박업소',
+        address: '강릉역 인근',
+        description: '인구감소지역 특별 할인 및 숙박 세일과 연결된 숙박 후보입니다. 신청 완료 전에는 보수적으로 차감하지 않습니다.',
+        cost: 120000,
+        discount: 0,
+        benefit: '인구감소지역 특별 할인 및 숙박 세일',
+        condition: '대상 지역·숙소·기간 확인 후 쿠폰 신청',
+        method: '공식 페이지 신청 필요 · 영수증 차감 제외',
+        badge: 'external',
+        day: 2
+      },
+      workshop: {
+        id: 'workshop',
+        title: '로컬 바리스타 체험',
+        category: '체험',
+        address: '강릉 카페거리',
+        description: '인구감소지역 특별 할인 연계 가능성이 있어 조건 확인 영역에 남기는 참고 혜택입니다.',
+        cost: 28000,
+        discount: 0,
+        benefit: '인구감소지역 특별 할인 조건 확인',
+        condition: '대상 지역/가맹점 여부 확인 필요',
+        method: '확정 전까지 영수증 차감 제외',
+        badge: 'reference',
+        day: 2
+      }
+    };
+
+    let manualType = 'stay';
+    let selectedPlace = 'ojukheon';
+    let planItems = [
+      {...places.ojukheon},
+      {...places.coffee},
+      {...places.guesthouse},
+      {
+        id: 'ktx',
+        title: '서울 ↔ 강릉 KTX',
+        category: '교통',
+        address: '직접 입력',
+        description: '4인 왕복 기준 직접 입력 비용입니다.',
+        cost: 220000,
+        discount: 0,
+        benefit: '교통비는 직접 입력 · 특별 할인은 참고 영역에서 확인',
+        condition: 'MVP에서는 교통비 자동 추천 제외',
+        method: '사용자 입력 비용 그대로 반영',
+        badge: 'reference',
+        day: 2
+      }
+    ];
+
+    const detailCard = document.getElementById('detailCard');
+    const manualForm = document.getElementById('manualForm');
+    const titleInput = document.getElementById('manualTitle');
+    const costInput = document.getElementById('manualCost');
+    const memoInput = document.getElementById('manualMemo');
+
+    document.querySelectorAll('.pin').forEach((pin) => {
+      pin.addEventListener('click', () => {
+        selectedPlace = pin.dataset.place;
+        document.querySelectorAll('.pin').forEach((item) => item.classList.toggle('active', item === pin));
+        renderDetail();
+      });
+    });
+
+    document.querySelectorAll('[data-open-manual]').forEach((button) => {
+      button.addEventListener('click', () => {
+        manualType = button.dataset.openManual;
+        manualForm.classList.add('open');
+        if (manualType === 'stay') {
+          titleInput.value = '강릉 게스트하우스';
+          costInput.value = 120000;
+          memoInput.value = '4인 기준, 1박';
+        } else {
+          titleInput.value = '서울 ↔ 강릉 KTX';
+          costInput.value = 220000;
+          memoInput.value = '4인 왕복 기준';
+        }
+      });
+    });
+
+    manualForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = titleInput.value.trim();
+      const cost = Number(costInput.value || 0);
+      if (!title || cost < 0) return;
+      planItems.push({
+        id: 'manual-' + Date.now(),
+        title,
+        category: manualType === 'stay' ? '일반 숙박' : '교통',
+        address: '직접 입력',
+        description: memoInput.value.trim() || '사용자가 직접 입력한 비용입니다.',
+        cost,
+        discount: 0,
+        benefit: manualType === 'stay' ? '인구감소지역 특별 할인 및 숙박 세일' : '교통비는 직접 입력 · 특별 할인은 참고 영역에서 확인',
+        condition: manualType === 'stay' ? '숙박 할인권 공식 신청 후 실제 적용' : '교통비 자동 계산은 MVP 제외',
+        method: manualType === 'stay' ? '공식 페이지 신청 필요 · 영수증 차감 제외' : '사용자 입력 비용 그대로 반영',
+        badge: manualType === 'stay' ? 'external' : 'reference',
+        day: 2
+      });
+      manualForm.classList.remove('open');
+      renderPlan();
+    });
+
+    function renderDetail() {
+      const place = places[selectedPlace];
+      detailCard.innerHTML = `
+        <span class="badge ${place.badge}">${badgeLabel(place.badge)}</span>
+        <h3>${place.title}</h3>
+        <p>${place.address}</p>
+        <p>${place.description}</p>
+        <div class="benefit-meta">
+          <span>사업명</span>
+          <strong>${place.benefit}</strong>
+        </div>
+        <div class="benefit-meta">
+          <span>적용 기준</span>
+          <strong>${place.condition}</strong>
+        </div>
+        <div class="benefit-meta">
+          <span>반영 방식</span>
+          <strong>${place.method}</strong>
+        </div>
+        <div class="receipt-row">
+          <span>기본 비용</span>
+          <strong class="money">${formatWon(place.cost)}</strong>
+        </div>
+        <div class="receipt-row ${place.badge === 'auto' ? 'good' : ''}">
+          <span>${place.benefit}</span>
+          <strong class="money">${place.discount ? '-' + formatWon(place.discount) : '별도 표시'}</strong>
+        </div>
+        <div class="row" style="margin-top: 14px;">
+          <button class="button primary small" type="button" id="addPlace">플래너에 추가</button>
+          <a class="button ghost small" href="#" aria-label="공식 혜택 확인">공식 혜택 확인</a>
+        </div>
+      `;
+      document.getElementById('addPlace').addEventListener('click', () => addPlace(place.id));
+    }
+
+    function addPlace(id) {
+      const place = places[id];
+      if (planItems.some((item) => item.id === id)) {
+        detailCard.querySelector('#addPlace').textContent = '이미 추가됨';
+        return;
+      }
+      planItems.push({...place});
+      renderPlan();
+      detailCard.querySelector('#addPlace').textContent = '추가 완료';
+    }
+
+    function renderPlan() {
+      renderDay(1, document.getElementById('day1'));
+      renderDay(2, document.getElementById('day2'));
+      const gross = planItems.reduce((sum, item) => sum + item.cost, 0);
+      const discount = planItems.reduce((sum, item) => sum + item.discount, 0);
+      const final = gross - discount;
+      const perPerson = Math.round(final / headcount);
+      const delta = budgetPerPerson - perPerson;
+      document.getElementById('grossTotal').textContent = formatWon(gross);
+      document.getElementById('discountTotal').textContent = '-' + formatWon(discount);
+      document.getElementById('finalTotal').textContent = formatWon(final);
+      document.getElementById('perPerson').textContent = formatWon(perPerson);
+      document.getElementById('budgetDelta').textContent = delta >= 0 ? formatWon(delta) + ' 여유' : formatWon(Math.abs(delta)) + ' 초과';
+      document.getElementById('budgetDelta').parentElement.classList.toggle('good', delta >= 0);
+    }
+
+    function renderDay(day, container) {
+      const items = planItems.filter((item) => item.day === day);
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">지도에서 장소를 선택하거나 직접 비용을 추가하세요.</div>';
+        return;
+      }
+      container.innerHTML = items.map((item) => `
+        <article class="plan-item">
+          <div class="plan-item-top">
+            <div>
+              <h4>${item.title}</h4>
+              <p>${item.category} · ${item.address}</p>
+            </div>
+            <button class="icon-btn" type="button" data-remove="${item.id}" aria-label="${item.title} 삭제">×</button>
+          </div>
+          <div class="receipt-row">
+            <span>${item.benefit}</span>
+            <strong class="money">${item.discount ? formatWon(item.cost - item.discount) : formatWon(item.cost)}</strong>
+          </div>
+        </article>
+      `).join('');
+      container.querySelectorAll('[data-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          planItems = planItems.filter((item) => item.id !== button.dataset.remove);
+          renderPlan();
+        });
+      });
+    }
+
+    function badgeLabel(type) {
+      return {
+        auto: '자동 계산 혜택',
+        reference: '참고 혜택',
+        external: '외부 신청 필요'
+      }[type] || '혜택';
+    }
+
+    function formatWon(value) {
+      return formatter.format(value) + '원';
+    }
+
+    renderDetail();
+    renderPlan();
+  </script>
+</body>
+</html>
+  </template>
+  <template id="preview-s04">
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>혜택루트 - 저장된 여행</title>
+  <style>
+:root {
+  --bg: oklch(98.5% 0.018 185);
+  --surface: oklch(100% 0 0);
+  --surface-soft: oklch(96.5% 0.018 190);
+  --fg: oklch(19% 0.03 235);
+  --muted: oklch(48% 0.025 235);
+  --muted-2: oklch(62% 0.02 230);
+  --border: oklch(90% 0.014 210);
+  --accent: oklch(57% 0.13 162);
+  --accent-strong: oklch(49% 0.15 162);
+  --secondary: oklch(58% 0.14 235);
+  --warn: oklch(70% 0.14 78);
+  --danger: oklch(58% 0.16 28);
+  --auto: oklch(59% 0.14 150);
+  --reference: oklch(58% 0.13 235);
+  --external: oklch(63% 0.14 82);
+  --shadow: 0 18px 50px rgba(30, 55, 74, 0.12);
+  --font-display: "Avenir Next", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 10%, oklch(92% 0.07 178 / 0.42), transparent 32%),
+    linear-gradient(135deg, var(--bg), oklch(97% 0.012 222));
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+button,
+a,
+label,
+.chip,
+.badge {
+  word-break: keep-all;
+}
+
+.button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fg);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(21, 35, 47, 0.16);
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button.secondary {
+  background: var(--surface-soft);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.button.small {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, var(--accent), var(--secondary));
+  color: white;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.chip,
+.badge {
+  min-height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  background: oklch(100% 0 0 / 0.76);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.active,
+.badge.auto {
+  border-color: oklch(78% 0.08 158);
+  background: oklch(94% 0.045 158);
+  color: oklch(34% 0.1 158);
+}
+
+.badge.reference {
+  border-color: oklch(78% 0.075 235);
+  background: oklch(94% 0.04 235);
+  color: oklch(37% 0.11 235);
+}
+
+.badge.external {
+  border-color: oklch(82% 0.09 80);
+  background: oklch(96% 0.05 86);
+  color: oklch(42% 0.1 80);
+}
+
+.badge {
+  white-space: normal;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.card {
+  background: oklch(100% 0 0 / 0.82);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hyperframes {
+  min-height: 100vh;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.hf-header {
+  max-width: 1680px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.hf-header h1 {
+  margin: 18px 0 12px;
+  max-width: 830px;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.hf-header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hf-flow {
+  justify-self: end;
+  min-width: 280px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.7);
+}
+
+.hf-flow strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.hf-flow ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.frame-grid {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.frame-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: oklch(100% 0 0 / 0.78);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.frame-top {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-top h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.frame-top a {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.frame-viewport {
+  height: clamp(760px, 82vh, 940px);
+  overflow: hidden;
+  background: oklch(95% 0.01 220);
+}
+
+.frame-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 5%, oklch(92% 0.055 170 / 0.5), transparent 24%),
+    linear-gradient(135deg, oklch(98.5% 0.018 185), oklch(96.5% 0.014 225));
+}
+
+.screen-shell {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.topbar {
+  height: 64px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: oklch(100% 0 0 / 0.78);
+  box-shadow: 0 10px 30px rgba(29, 56, 72, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-actions,
+.filters-row,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-grid {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(340px, 0.82fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.login-hero,
+.login-panel {
+  padding: clamp(28px, 5vw, 58px);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 680px;
+}
+
+.login-hero h1 {
+  margin: 24px 0 18px;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.login-hero p {
+  margin: 0;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.route-preview {
+  margin-top: 42px;
+  min-height: 260px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, oklch(100% 0 0 / 0.7), oklch(94% 0.04 180 / 0.78)),
+    repeating-linear-gradient(45deg, transparent 0 22px, oklch(88% 0.025 210 / 0.44) 22px 23px);
+  position: relative;
+  overflow: hidden;
+}
+
+.route-preview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-dot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(24, 54, 68, 0.18);
+  color: var(--accent-strong);
+  font-weight: 900;
+}
+
+.route-dot:nth-of-type(1) { left: 14%; top: 28%; }
+.route-dot:nth-of-type(2) { left: 47%; top: 18%; color: var(--secondary); }
+.route-dot:nth-of-type(3) { left: 69%; top: 58%; color: oklch(45% 0.12 80); }
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 10px 12px;
+  outline: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: oklch(70% 0.1 170);
+  box-shadow: 0 0 0 4px oklch(88% 0.05 170 / 0.55);
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: minmax(420px, 0.95fr) minmax(400px, 1fr);
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.setup-main,
+.setup-preview,
+.saved-sidebar,
+.saved-detail {
+  padding: 22px;
+}
+
+.section-title {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h2,
+.section-title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option {
+  min-height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--fg);
+  font-weight: 800;
+}
+
+.option.active {
+  border-color: oklch(75% 0.09 160);
+  background: oklch(94% 0.045 160);
+  color: oklch(34% 0.11 160);
+}
+
+.setup-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-tile {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.summary-tile > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.summary-tile strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.planner-shell {
+  min-height: calc(100vh - 44px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+}
+
+.planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) minmax(620px, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.planner-panel,
+.map-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.planner-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.planner-header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-scroll {
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.day-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: oklch(100% 0 0 / 0.76);
+  overflow: hidden;
+}
+
+.day-head {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-head strong {
+  font-size: 15px;
+}
+
+.items {
+  min-height: 86px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 18px 10px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.plan-item {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+}
+
+.plan-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-item h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.plan-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.receipt {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: oklch(99% 0.006 190 / 0.9);
+  display: grid;
+  gap: 10px;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.receipt-row.total {
+  color: var(--fg);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.receipt-row.good {
+  color: oklch(37% 0.13 158);
+}
+
+.map-panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.map-toolbar {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 35%, oklch(90% 0.06 176 / 0.8) 0 10%, transparent 11%),
+    radial-gradient(circle at 68% 62%, oklch(92% 0.045 215 / 0.86) 0 13%, transparent 14%),
+    linear-gradient(135deg, oklch(96% 0.018 180), oklch(94% 0.02 225));
+}
+
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(28deg, transparent 0 44%, oklch(100% 0 0 / 0.55) 44.5% 46%, transparent 46.5%),
+    linear-gradient(132deg, transparent 0 35%, oklch(100% 0 0 / 0.45) 35.5% 37%, transparent 37.5%),
+    repeating-linear-gradient(0deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, oklch(54% 0.03 225 / 0.05) 0 1px, transparent 1px 48px);
+}
+
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  min-width: 112px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px 7px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 14px 30px rgba(23, 46, 62, 0.18);
+  font-size: 13px;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.pin span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+}
+
+.pin.festival span { background: var(--secondary); }
+.pin.stay span { background: var(--warn); color: var(--fg); }
+.pin.experience span { background: oklch(58% 0.15 315); }
+.pin.active {
+  outline: 4px solid oklch(86% 0.07 160 / 0.75);
+}
+
+.detail-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100% - 36px));
+  padding: 18px;
+  z-index: 4;
+}
+
+.detail-card h3 {
+  margin: 8px 0 8px;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.detail-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.benefit-meta {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.benefit-meta span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.benefit-meta strong {
+  color: var(--fg);
+  line-height: 1.45;
+}
+
+.manual-form {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  gap: 8px;
+}
+
+.manual-form.open {
+  display: grid;
+}
+
+.saved-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.saved-trip {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 14px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+
+.saved-trip.active {
+  border-color: oklch(73% 0.09 160);
+  background: oklch(95% 0.04 160);
+}
+
+.receipt-paper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    repeating-linear-gradient(90deg, oklch(82% 0.03 200), oklch(82% 0.03 200) 9px, transparent 9px, transparent 18px) border-box;
+  border: 10px solid transparent;
+  box-shadow: var(--shadow);
+}
+
+.receipt-paper h1 {
+  margin: 6px 0 4px;
+  font-size: 34px;
+}
+
+.receipt-table {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.receipt-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-line strong:first-child {
+  white-space: nowrap;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.benefit-box {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.benefit-box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.benefit-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .hf-header,
+  .frame-grid,
+  .login-grid,
+  .setup-layout,
+  .planner-workspace,
+  .saved-layout,
+  .benefit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hf-flow {
+    justify-self: stretch;
+  }
+
+  .planner-workspace {
+    min-height: auto;
+  }
+
+  .map-canvas {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hyperframes,
+  .screen-shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .frame-viewport {
+    height: min(760px, 82vh);
+  }
+
+  .login-hero {
+    min-height: auto;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    left: 14px;
+    width: auto;
+    max-height: none;
+  }
+
+  .map-canvas {
+    min-height: 820px;
+  }
+
+  .pin {
+    min-width: max-content;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .pin[data-place="ojukheon"] {
+    left: 28% !important;
+    top: 54% !important;
+  }
+
+  .pin[data-place="coffee"] {
+    left: 68% !important;
+    top: 50% !important;
+  }
+
+  .pin[data-place="workshop"] {
+    left: 36% !important;
+    top: 78% !important;
+  }
+
+  .pin[data-place="guesthouse"] {
+    left: 75% !important;
+    top: 72% !important;
+  }
+
+  .summary-tile strong {
+    font-size: 19px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .receipt-paper {
+    padding: 24px;
+  }
+
+  .receipt-line {
+    gap: 10px;
+  }
+}
+
+  </style>
+</head>
+<body class="screen">
+  <main class="screen-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">ㅎ</span>
+        <span>혜택루트</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="button ghost small" href="#screen-s03" target="_parent">플래너로 돌아가기</a>
+        <button class="button primary small" type="button" id="copyLink">공유 링크 복사</button>
+      </div>
+    </header>
+
+    <div class="saved-layout">
+      <aside class="card saved-sidebar" aria-label="내 여행 목록">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">My trips</div>
+            <h1>내 여행 목록</h1>
+          </div>
+        </div>
+        <div class="form-stack">
+          <button class="saved-trip active" type="button">
+            <strong>강릉 1박 2일</strong>
+            <span class="muted">4명 · 6월 20일 - 21일</span>
+            <span class="money">1인 91,500원 예상</span>
+          </button>
+          <button class="saved-trip" type="button">
+            <strong>부산 축제 탐색</strong>
+            <span class="muted">조건만 저장됨</span>
+            <span class="money">예산 미정</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="saved-detail" aria-labelledby="receipt-title">
+        <article class="receipt-paper">
+          <div class="eyebrow">Saved receipt</div>
+          <h1 id="receipt-title">강릉 1박 2일 여행 예산 요약</h1>
+          <p class="muted">지역사랑 휴가지원 사업(반값 여행)은 자동 차감하고, 인구감소지역 특별 할인 및 숙박 세일은 신청 필요 혜택으로 따로 남깁니다.</p>
+
+          <div class="row" style="margin-top: 18px;">
+            <span class="chip active">인원수 4명</span>
+            <span class="chip active">1인당 예산 100,000원</span>
+            <span class="chip">반값 여행 · 숙박 세일</span>
+          </div>
+
+          <div class="receipt-table">
+            <div class="receipt-line">
+              <span>오죽헌 입장료</span>
+              <strong class="money">12,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <span>강릉 커피축제 체험</span>
+              <strong class="money">40,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <span>강릉 게스트하우스</span>
+              <strong class="money">120,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <span>서울 ↔ 강릉 KTX</span>
+              <strong class="money">220,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <strong>총 비용</strong>
+              <strong class="money">392,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <strong>자동 적용 혜택</strong>
+              <strong class="money" style="color: var(--accent-strong);">-26,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <strong>최종 예상 비용</strong>
+              <strong class="money">366,000원</strong>
+            </div>
+            <div class="receipt-line">
+              <strong>1인당 예상 비용</strong>
+              <strong class="money">91,500원</strong>
+            </div>
+            <div class="receipt-line">
+              <strong>1인당 예산 대비</strong>
+              <strong class="money" style="color: var(--accent-strong);">8,500원 여유</strong>
+            </div>
+          </div>
+
+          <div class="benefit-list">
+            <section class="benefit-box">
+              <h3>자동 적용 혜택</h3>
+              <ul>
+                <li>지역사랑 휴가지원 사업(반값 여행): 오죽헌 입장료 50% -6,000원</li>
+                <li>지역사랑 휴가지원 사업(반값 여행): 강릉 커피축제 체험 50% -20,000원</li>
+              </ul>
+            </section>
+            <section class="benefit-box">
+              <h3>참고 혜택</h3>
+              <ul>
+                <li>인구감소지역 특별 할인은 대상 지역·기간 조건 확인 필요</li>
+                <li>DB에서 장소와 연결된 혜택만 표시</li>
+              </ul>
+            </section>
+            <section class="benefit-box">
+              <h3>외부 신청 필요</h3>
+              <ul>
+                <li>인구감소지역 특별 할인 및 숙박 세일: 숙박 할인권 공식 신청</li>
+                <li>신청 완료 전에는 영수증 비용에 자동 차감하지 않음</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const copyButton = document.getElementById('copyLink');
+    copyButton.addEventListener('click', async () => {
+      const text = '혜택루트 강릉 1박 2일 여행 계획';
+      try {
+        await navigator.clipboard.writeText(text);
+        copyButton.textContent = '복사 완료';
+      } catch (_) {
+        copyButton.textContent = '링크 준비됨';
+      }
+      window.setTimeout(() => {
+        copyButton.textContent = '공유 링크 복사';
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
+  </template>
+  <script>
+    (function () {
+      document.querySelectorAll('iframe[data-preview-template]').forEach(function (frame) {
+        var template = document.getElementById(frame.getAttribute('data-preview-template'));
+        if (!template) return;
+        frame.srcdoc = template.innerHTML.trim();
+      });
+    }());
+  </script>
+</body>
+</html>

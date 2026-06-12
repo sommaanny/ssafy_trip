@@ -1,0 +1,193 @@
+%% Requirements-based MVP ERD for the domestic travel planner.
+erDiagram
+    USERS ||--o{ TRIP_PLANS : owns
+    TRIP_PLANS ||--|{ TRIP_DAYS : contains
+    TRIP_DAYS ||--o{ PLAN_ITEMS : contains
+    CRAWL_SOURCES ||--o{ BENEFIT_CRAWL_RUNS : runs
+    BENEFIT_CRAWL_RUNS ||--o{ RAW_BENEFIT_DOCUMENTS : collects
+    RAW_BENEFIT_DOCUMENTS ||--o{ LLM_NORMALIZATION_RUNS : normalized_by
+    RAW_BENEFIT_DOCUMENTS ||--o| BENEFITS : normalized_into
+    LLM_NORMALIZATION_RUNS ||--o| BENEFITS : produces
+    PLACES ||--o{ PLAN_ITEMS : selected_for
+    PLACES ||--o{ PLACE_BENEFITS : maps
+    BENEFITS ||--o{ PLACE_BENEFITS : mapped_to
+    PLAN_ITEMS ||--o{ PLAN_ITEM_BENEFITS : records
+    BENEFITS ||--o{ PLAN_ITEM_BENEFITS : applied_as
+    TRIP_PLANS ||--o| TRIP_COST_SUMMARIES : snapshots
+
+    USERS {
+        bigint id PK
+        varchar email UK
+        varchar password_hash
+        varchar nickname
+        datetime created_at
+        datetime updated_at
+    }
+
+    TRIP_PLANS {
+        bigint id PK
+        bigint user_id FK
+        varchar title
+        varchar region
+        date start_date
+        date end_date
+        int headcount
+        int budget_per_person
+        int budget_min
+        int budget_max
+        varchar selected_benefit_type
+        varchar selected_theme
+        datetime created_at
+        datetime updated_at
+    }
+
+    TRIP_DAYS {
+        bigint id PK
+        bigint trip_plan_id FK
+        int day_number
+        date trip_date
+    }
+
+    PLAN_ITEMS {
+        bigint id PK
+        bigint trip_day_id FK
+        bigint place_id FK
+        varchar item_type
+        varchar title
+        varchar address
+        time visit_time
+        int base_cost
+        int discount_amount
+        int final_cost
+        text memo
+        int sort_order
+        datetime created_at
+        datetime updated_at
+    }
+
+    PLACES {
+        bigint id PK
+        varchar name
+        varchar category
+        varchar region
+        varchar address
+        decimal latitude
+        decimal longitude
+        text description
+        varchar theme
+        int base_cost
+        varchar source_url
+        datetime created_at
+        datetime updated_at
+    }
+
+    CRAWL_SOURCES {
+        bigint id PK
+        varchar source_name
+        varchar source_type
+        varchar base_url
+        varchar crawl_method
+        boolean enabled
+        datetime created_at
+        datetime updated_at
+    }
+
+    BENEFIT_CRAWL_RUNS {
+        bigint id PK
+        bigint crawl_source_id FK
+        varchar job_name
+        varchar trigger_type
+        varchar status
+        int collected_count
+        int failed_count
+        text error_message
+        datetime started_at
+        datetime finished_at
+        datetime created_at
+    }
+
+    RAW_BENEFIT_DOCUMENTS {
+        bigint id PK
+        bigint crawl_run_id FK
+        bigint crawl_source_id FK
+        varchar source_url
+        varchar title
+        text raw_text
+        varchar content_hash UK
+        varchar normalized_status
+        varchar validation_status
+        text error_message
+        datetime collected_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    LLM_NORMALIZATION_RUNS {
+        bigint id PK
+        bigint raw_document_id FK
+        varchar provider
+        varchar model_name
+        varchar prompt_version
+        varchar status
+        decimal confidence_score
+        int request_tokens
+        int response_tokens
+        text error_message
+        datetime started_at
+        datetime finished_at
+        datetime created_at
+    }
+
+    BENEFITS {
+        bigint id PK
+        bigint raw_document_id FK
+        bigint normalization_run_id FK
+        varchar title
+        varchar benefit_type
+        varchar region
+        varchar target_category
+        varchar discount_type
+        int discount_value
+        date start_date
+        date end_date
+        text condition_text
+        varchar apply_method
+        varchar official_url
+        varchar calculation_type
+        varchar normalized_status
+        varchar validation_status
+        varchar source_name
+        varchar source_url
+        datetime created_at
+        datetime updated_at
+    }
+
+    PLACE_BENEFITS {
+        bigint id PK
+        bigint place_id FK
+        bigint benefit_id FK
+        datetime created_at
+    }
+
+    PLAN_ITEM_BENEFITS {
+        bigint id PK
+        bigint plan_item_id FK
+        bigint benefit_id FK
+        varchar calculation_type
+        int applied_discount_amount
+        text note
+        datetime created_at
+    }
+
+    TRIP_COST_SUMMARIES {
+        bigint id PK
+        bigint trip_plan_id FK
+        int total_cost
+        int auto_discount_total
+        int final_estimated_cost
+        int estimated_cost_per_person
+        int budget_gap_per_person
+        datetime calculated_at
+        datetime created_at
+        datetime updated_at
+    }
