@@ -27,7 +27,7 @@ public class AuthService {
         }
         Long userId = userRepository.save(request.email(), passwordEncoder.encode(request.password()), request.nickname());
         String token = tokenProvider.createToken(userId, request.email());
-        return new AuthResponse(token, new MeResponse(userId, request.email(), request.nickname()));
+        return new AuthResponse(token, new MeResponse(userId, request.email(), request.nickname(), "USER"));
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -37,6 +37,6 @@ public class AuthService {
             throw new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다.");
         }
         String token = tokenProvider.createToken(user.id(), user.email());
-        return new AuthResponse(token, new MeResponse(user.id(), user.email(), user.nickname()));
+        return new AuthResponse(token, new MeResponse(user.id(), user.email(), user.nickname(), user.role()));
     }
 }

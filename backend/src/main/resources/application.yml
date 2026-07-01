@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/hyetakroute?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:root}
+    password: ${DB_PASSWORD:ssafy!1313}
     driver-class-name: com.mysql.cj.jdbc.Driver
   flyway:
     enabled: true
@@ -19,9 +19,25 @@ mybatis:
     map-underscore-to-camel-case: true
 
 app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   jwt:
     secret: ${JWT_SECRET:change-this-development-secret-at-least-32-bytes}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  gms:
+    api-key: ${GMS_KEY:${gms_key:}}
+    endpoint: ${GMS_ENDPOINT:https://gms.ssafy.io/gmsapi/generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent}
+    model: ${GMS_MODEL:gemini-2.5-flash}
+    prompt-version: ${GMS_PROMPT_VERSION:benefit-normalize-v1}
 
 server:
   port: ${SERVER_PORT:8080}
+
+management:
+  endpoint:
+    health:
+      show-details: always # DB나 디스크 상태까지 상세히 확인
+  endpoints:
+    web:
+      exposure: 
+        include: health, beans, httptrace, info, metrics, prometheus #엔드포인트 노출

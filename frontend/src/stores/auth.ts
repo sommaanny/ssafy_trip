@@ -19,6 +19,11 @@ export const useAuthStore = defineStore('auth', {
       this.user = data.user
       localStorage.setItem('accessToken', data.accessToken)
     },
+    async loadMe() {
+      if (!this.token) return null
+      this.user = await authApi.me()
+      return this.user
+    },
     logout() {
       this.user = null
       this.token = null

@@ -24,7 +24,7 @@ public class PlaceRepository {
                 SELECT p.id, p.name, p.category, p.region, p.address, p.latitude, p.longitude,
                        p.description, p.theme, p.base_cost, p.source_url
                 FROM places p
-                WHERE (:region IS NULL OR p.region = :region)
+                WHERE (:region IS NULL OR p.region = :region OR p.address LIKE CONCAT('%', :region, '%'))
                   AND (:theme IS NULL OR p.theme = :theme)
                   AND (:category IS NULL OR p.category = :category)
                   AND (:budgetMax IS NULL OR p.base_cost <= :budgetMax)

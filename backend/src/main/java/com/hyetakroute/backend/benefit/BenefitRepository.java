@@ -2,6 +2,7 @@ package com.hyetakroute.backend.benefit;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,11 +23,21 @@ public class BenefitRepository {
                        source_name, source_url
                 FROM benefits
                 WHERE validation_status = 'VALID'
-                  AND (:region IS NULL OR region = :region)
+                  AND (
+                      :region IS NULL
+                      OR region = :region
+                      OR EXISTS (
+                          SELECT 1
+                          FROM place_benefits pb
+                          JOIN places p ON p.id = pb.place_id
+                          WHERE pb.benefit_id = benefits.id
+                            AND p.address LIKE CONCAT('%', :region, '%')
+                      )
+                  )
                   AND (:calculationType IS NULL OR calculation_type = :calculationType)
                 ORDER BY id
                 """);
-        return spec.param("region", region)
+        return spec.param("region", blankToNull(region))
                 .param("calculationType", calculationType)
                 .query(Benefit.class)
                 .list();
@@ -58,5 +69,9 @@ public class BenefitRepository {
                 .param("placeId", placeId)
                 .query(Benefit.class)
                 .list();
+    }
+
+    private String blankToNull(String value) {
+        return StringUtils.hasText(value) ? value : null;
     }
 }

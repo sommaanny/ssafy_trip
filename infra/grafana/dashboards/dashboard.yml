@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Hyetakroute
+    orgId: 1
+    folder: Hyetakroute
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

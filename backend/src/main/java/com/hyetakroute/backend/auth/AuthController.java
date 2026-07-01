@@ -37,6 +37,6 @@ public class AuthController {
 
     @GetMapping("/me")
     public ApiResponse<MeResponse> me(@AuthenticationPrincipal AuthUser user) {
-        return ApiResponse.ok(new MeResponse(user.id(), user.email(), user.nickname()));
+        return ApiResponse.ok(new MeResponse(user.id(), user.email(), user.nickname(), user.role()));
     }
 }

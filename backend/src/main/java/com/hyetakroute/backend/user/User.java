@@ -7,6 +7,7 @@ public record User(
         String email,
         String passwordHash,
         String nickname,
+        String role,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {

@@ -56,6 +56,7 @@ export interface TripPlanListItem {
   region: string
   startDate: string
   endDate: string
+  headcount: number
   finalEstimatedCost: number
   estimatedCostPerPerson: number
   updatedAt: string

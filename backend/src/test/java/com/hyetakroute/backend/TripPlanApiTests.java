@@ -49,21 +49,21 @@ class TripPlanApiTests {
                                       "items": [
                                         {
                                           "placeId": 1,
-                                          "itemType": "TOURIST_SPOT",
-                                          "title": "오죽헌",
-                                          "address": "강원 강릉시 율곡로3139번길 24",
+                                          "itemType": "ACCOMMODATION",
+                                          "title": "녹색도시체험센터",
+                                          "address": "강원특별자치도 강릉시 난설헌로 131",
                                           "visitTime": null,
-                                          "baseCost": 12000,
-                                          "discountAmount": 2000,
-                                          "finalCost": 10000,
-                                          "memo": "현장 제시 할인",
+                                          "baseCost": 100000,
+                                          "discountAmount": 30000,
+                                          "finalCost": 70000,
+                                          "memo": "공식 게시글 확인 후 참여/신청",
                                           "sortOrder": 0,
                                           "benefits": [
                                             {
                                               "benefitId": 1,
                                               "calculationType": "AUTO",
-                                              "appliedDiscountAmount": 2000,
-                                              "note": "오죽헌 입장료 할인"
+                                              "appliedDiscountAmount": 30000,
+                                              "note": "녹색도시체험센터 비수기 객실 30% 특별 감면"
                                             }
                                           ]
                                         },
@@ -89,11 +89,11 @@ class TripPlanApiTests {
                                     }
                                   ],
                                   "costSummary": {
-                                    "totalCost": 232000,
-                                    "autoDiscountTotal": 2000,
-                                    "finalEstimatedCost": 230000,
-                                    "estimatedCostPerPerson": 57500,
-                                    "budgetGapPerPerson": 42500
+                                    "totalCost": 320000,
+                                    "autoDiscountTotal": 30000,
+                                    "finalEstimatedCost": 290000,
+                                    "estimatedCostPerPerson": 72500,
+                                    "budgetGapPerPerson": 27500
                                   }
                                 }
                                 """))
@@ -109,14 +109,15 @@ class TripPlanApiTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data", hasSize(1)))
                 .andExpect(jsonPath("$.data[0].title").value("강릉 1박 2일 여행"))
-                .andExpect(jsonPath("$.data[0].estimatedCostPerPerson").value(57500));
+                .andExpect(jsonPath("$.data[0].headcount").value(4))
+                .andExpect(jsonPath("$.data[0].estimatedCostPerPerson").value(72500));
 
         mockMvc.perform(get("/api/trip-plans/" + tripPlanId).header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.days", hasSize(2)))
                 .andExpect(jsonPath("$.data.days[0].items", hasSize(2)))
-                .andExpect(jsonPath("$.data.days[0].items[0].benefits[0].title").value("오죽헌 입장료 할인"))
-                .andExpect(jsonPath("$.data.costSummary.finalEstimatedCost").value(230000));
+                .andExpect(jsonPath("$.data.days[0].items[0].benefits[0].title").value("녹색도시체험센터 비수기(3월~6월) 객실 30% 특별 감면 안내"))
+                .andExpect(jsonPath("$.data.costSummary.finalEstimatedCost").value(290000));
 
         mockMvc.perform(delete("/api/trip-plans/" + tripPlanId).header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk());

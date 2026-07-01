@@ -19,7 +19,7 @@ async function submit() {
     } else {
       await auth.login(email.value, password.value)
     }
-    router.push('/setup')
+    router.push('/start')
   } catch (error) {
     message.value = '인증 요청에 실패했습니다. 이메일 중복 또는 비밀번호를 확인하세요.'
   }
@@ -44,14 +44,14 @@ async function submit() {
         <input v-model="nickname" required />
       </label>
       <label>
-        이메일
-        <input v-model="email" type="email" required />
+        아이디/이메일
+        <input v-model="email" type="text" required />
       </label>
       <label>
         비밀번호
         <input v-model="password" type="password" required minlength="8" />
       </label>
-      <button class="primary-button" type="submit">조건 입력으로 이동</button>
+      <button class="primary-button" type="submit">{{ mode === 'signup' ? '회원가입' : '로그인' }}</button>
       <p class="status">{{ message || '회원가입 후 저장한 여행 계획을 다시 불러올 수 있습니다.' }}</p>
     </form>
   </main>

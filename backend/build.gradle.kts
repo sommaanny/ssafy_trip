@@ -24,7 +24,12 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	implementation("org.flywaydb:flyway-core")
 	implementation("org.flywaydb:flyway-mysql")
+	implementation("org.jsoup:jsoup:1.21.1")
 	implementation("org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.5")
+	//spring boot actuator 추가
+	implementation("org.springframework.boot:spring-boot-starter-actuator")
+	//monitoring(prometheus 추가)
+	implementation("io.micrometer:micrometer-registry-prometheus")
 	runtimeOnly("com.mysql:mysql-connector-j")
 	testRuntimeOnly("com.h2database:h2")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")

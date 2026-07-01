@@ -6,6 +6,7 @@ export interface PlannerBenefit {
   benefitId: number
   title: string
   calculationType: 'AUTO' | 'REFERENCE' | 'EXTERNAL_REQUIRED'
+  discountType: string
   discountValue: number
   appliedDiscountAmount: number
   note: string
@@ -29,16 +30,40 @@ function makeLocalId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
 
-function toPlannerBenefit(benefit: Benefit): PlannerBenefit {
-  const appliedDiscountAmount = benefit.calculationType === 'AUTO' ? benefit.discountValue : 0
+function calculateDiscountAmount(benefit: Pick<Benefit, 'calculationType' | 'discountType' | 'discountValue'>, baseCost: number) {
+  if (benefit.calculationType !== 'AUTO') return 0
+  if (benefit.discountType === 'RATE') {
+    return Math.floor((baseCost * benefit.discountValue) / 100)
+  }
+  if (benefit.discountType === 'FREE') {
+    return baseCost
+  }
+  return benefit.discountValue
+}
+
+function toPlannerBenefit(benefit: Benefit, baseCost: number): PlannerBenefit {
+  const appliedDiscountAmount = calculateDiscountAmount(benefit, baseCost)
   return {
     benefitId: benefit.id,
     title: benefit.title,
     calculationType: benefit.calculationType,
+    discountType: benefit.discountType,
     discountValue: benefit.discountValue,
     appliedDiscountAmount,
     note: benefit.conditionText || benefit.applyMethod || benefit.title,
   }
+}
+
+function recalculateItemDiscount(item: PlannerItem) {
+  item.benefits = item.benefits.map((benefit) => ({
+    ...benefit,
+    appliedDiscountAmount: calculateDiscountAmount(benefit, item.baseCost),
+  }))
+  item.discountAmount = Math.min(
+    item.benefits.reduce((sum, benefit) => sum + benefit.appliedDiscountAmount, 0),
+    item.baseCost,
+  )
+  item.finalCost = Math.max(item.baseCost - item.discountAmount, 0)
 }
 
 export const usePlannerStore = defineStore('planner', {
@@ -60,9 +85,12 @@ export const usePlannerStore = defineStore('planner', {
   },
   actions: {
     addPlace(dayNumber: number, place: Place, benefits: Benefit[]) {
-      const plannerBenefits = benefits.map(toPlannerBenefit)
-      const discountAmount = plannerBenefits.reduce((sum, benefit) => sum + benefit.appliedDiscountAmount, 0)
-      this.items.push({
+      const plannerBenefits = benefits.map((benefit) => toPlannerBenefit(benefit, place.baseCost))
+      const discountAmount = Math.min(
+        plannerBenefits.reduce((sum, benefit) => sum + benefit.appliedDiscountAmount, 0),
+        place.baseCost,
+      )
+      const item: PlannerItem = {
         localId: makeLocalId(),
         dayNumber,
         placeId: place.id,
@@ -74,7 +102,8 @@ export const usePlannerStore = defineStore('planner', {
         finalCost: Math.max(place.baseCost - discountAmount, 0),
         memo: '',
         benefits: plannerBenefits,
-      })
+      }
+      this.items.push(item)
     },
     addManual(dayNumber: number, itemType: string, title: string, baseCost: number, memo: string) {
       this.items.push({
@@ -98,7 +127,7 @@ export const usePlannerStore = defineStore('planner', {
       const item = this.items.find((candidate) => candidate.localId === localId)
       if (!item) return
       item.baseCost = baseCost
-      item.finalCost = Math.max(baseCost - item.discountAmount, 0)
+      recalculateItemDiscount(item)
     },
     clear() {
       this.items = []

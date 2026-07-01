@@ -47,7 +47,7 @@ public class TripPlanRepository {
 
     public List<TripPlanListResponse> findMine(Long userId) {
         return jdbcClient.sql("""
-                        SELECT tp.id, tp.title, tp.region, tp.start_date, tp.end_date,
+                        SELECT tp.id, tp.title, tp.region, tp.start_date, tp.end_date, tp.headcount,
                                tcs.final_estimated_cost, tcs.estimated_cost_per_person, tp.updated_at
                         FROM trip_plans tp
                         LEFT JOIN trip_cost_summaries tcs ON tcs.trip_plan_id = tp.id
@@ -61,6 +61,7 @@ public class TripPlanRepository {
                         rs.getString("region"),
                         rs.getDate("start_date").toLocalDate(),
                         rs.getDate("end_date").toLocalDate(),
+                        rs.getInt("headcount"),
                         rs.getInt("final_estimated_cost"),
                         rs.getInt("estimated_cost_per_person"),
                         toLocalDateTime(rs.getTimestamp("updated_at"))

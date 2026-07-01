@@ -9,6 +9,7 @@ public record TripPlanListResponse(
         String region,
         LocalDate startDate,
         LocalDate endDate,
+        int headcount,
         int finalEstimatedCost,
         int estimatedCostPerPerson,
         LocalDateTime updatedAt

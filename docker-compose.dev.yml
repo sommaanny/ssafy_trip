@@ -1,0 +1,31 @@
+services:
+  backend:
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend/src
+        - action: rebuild
+          path: ./backend/build.gradle.kts
+        - action: rebuild
+          path: ./backend/settings.gradle.kts
+        - action: rebuild
+          path: ./backend/gradle
+        - action: rebuild
+          path: ./backend/Dockerfile
+
+  frontend:
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/src
+        - action: rebuild
+          path: ./frontend/public
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/package-lock.json
+        - action: rebuild
+          path: ./frontend/Dockerfile
+        - action: sync+restart
+          path: ./frontend/nginx.conf
+          target: /etc/nginx/conf.d/default.conf

@@ -21,7 +21,8 @@ public class SecurityConfig {
                 .cors(cors -> {})
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/signup", "/api/auth/login", "/api/places/**", "/api/benefits/**").permitAll()
+                        .requestMatchers("/api/auth/signup", "/api/auth/login", "/api/places/**", "/api/benefits/**", "/actuator/**").permitAll()
+                        .requestMatchers("/api/admin/**", "/api/crawls/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
